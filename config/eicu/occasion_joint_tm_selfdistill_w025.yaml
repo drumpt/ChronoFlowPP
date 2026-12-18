@@ -1,0 +1,76 @@
+# HP-search variant of eicu_joint_tm_selfdistill.yaml: lower
+# value_consistency_weight (1.0 -> 0.25) to check whether the full-strength
+# consistency regularization is what's costing SDS/PFS there. Truncated to
+# 30000 steps (20% of the full run) for cheap screening -- not meant to be
+# compared to the fully-trained joint_tm/joint_tm_selfdistill numbers
+# directly, only to the other weight candidates at the same step count.
+model:
+  target: models.occasion_flow.OccasionFlow
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    max_occasions: 128
+    panel_head: joint_tm
+    value_consistency_sigma: 0.02
+    value_consistency_weight: 0.25
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 2
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 10
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 2500
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 256
+  shuffle: true
+evaluation:
+  fake_file: 1min

@@ -1,0 +1,82 @@
+# mimic3_cb.yaml with stage-2 sampling steps 25 (sampling only; same checkpoint)
+# Original ChronoFlow (mimic3/occasion_joint_tm.yaml, same data / solver / ValueFlow / budget) with
+# (1) no continuous relaxation: stage 1 = M alone (learned categorical), stage 2 discrete (gap-codebook occasion tokens),
+# (2) no r in stage 1 (stage 2 conditioned on M only). Stage-1 peak LR 1e-2 (param group).
+model:
+  target: models.simple_counts.CodebookOccasionFlow
+  params:
+    seq_length: 2880
+    feature_size: 28
+    max_events: 1024
+    max_occasions: 256
+    panel_head: occasion_tail
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    panel_steps: 25
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+    intensity_head: size
+    panel_no_counts: true
+    panel_types: 32
+    gap_codebook_path: config/gapcb/mimic3.npz
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 3
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 10
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 1172
+  param_groups:
+  - prefix: intensity_flow.
+    warmup_lr: 0.01
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic3/min
+      file_prefix: mimic3
+      window: 2880
+      save2npy: false
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic3/min
+      file_prefix: mimic3
+      window: 2880
+      save2npy: false
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 96
+  sample_size: 96
+  shuffle: true
+evaluation:
+  fake_file: 1min

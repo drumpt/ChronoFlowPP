@@ -1,0 +1,72 @@
+# OccasionFlow Joint-TM: architecture and solver from eICU Joint-TM.
+# Dataset dimensions, loader, batch, accumulation and epoch budget from config/p12/occasion_binary_ar.yaml.
+model:
+  target: models.occasion_flow.OccasionFlow
+  params:
+    seq_length: 2880
+    feature_size: 35
+    max_events: 1024
+    max_occasions: 256
+    panel_head: joint_tm
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 2
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 10
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 2500
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/physionet12/min
+      file_prefix: physionet12
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/physionet12/min
+      file_prefix: physionet12
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 128
+  shuffle: true
+evaluation:
+  fake_file: 1min

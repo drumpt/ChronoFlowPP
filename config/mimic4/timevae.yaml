@@ -1,0 +1,56 @@
+model:
+  type: baseline
+  target: models.baselines.timevae.TimeVAE
+  params:
+    seq_length: 48
+    feature_size: 28
+    num_classes: 2
+    latent_dim: 64
+    hidden_dim: 64
+    n_blocks: 3
+    lr: 0.001
+    kl_weight: 0.1
+    weight_decay: 1.0e-5
+    bounded_output: true
+solver:
+  max_epochs: 605
+  checkpoint:
+    interval_epochs: 10
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/hour
+      file_prefix: mimic4
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  val_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/hour
+      file_prefix: mimic4
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/hour
+      file_prefix: mimic4
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+evaluation:
+  fake_file: 1min

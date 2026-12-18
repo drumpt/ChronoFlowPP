@@ -1,0 +1,118 @@
+model:
+  target: models.occasion_joint.OccasionJointFlow
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    max_occasions: 128
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    intensity_hidden: 256
+    factorization: pattern_value
+    n_layer: 6
+solver:
+  base_lr: 0.0008
+  gradient_accumulate_every: 2
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 5000
+    max_keep: 30
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 2500
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 64
+  shuffle: true
+sampling:
+  mode: full_joint
+  n_samples_total: 256
+  sampling_steps: 100
+  sample_batch_size: 32
+evaluation:
+  fake_file: 1min
+fairness:
+  protocol: eicu-matched-exposure-v1
+  role: internal_factorization_system_ablation
+  phase: executed_equal_opportunity_search
+  remaining_paper_checks:
+  - Patient identifiers were not saved by the historical preprocessor; exact record
+    overlap is zero, but patient-ID disjointness cannot be independently certified.
+  - One training seed in this first search; 3/5-seed confirmation and convergence
+    review remain.
+  - FlexTPP uses a pinned unofficial implementation with an EHR adapter; TFM/Poisson/ZI
+    adapters are explicitly separate from original benchmark reproductions.
+  - Clinical downstream utility, conditional-context MSE and exclusive-GPU efficiency
+    remain separate experiments.
+  effective_batch: 256
+  total_updates: 150000
+  screen_updates: 20000
+  lr_multipliers:
+  - 0.5
+  - 1.0
+  - 2.0
+  selection_metrics:
+  - feature_count_w1
+  - coobservation_error
+  - marked_pattern_mmd2
+  - transition_mmd2
+  selection_rule: mean ascending metric rank across the 3 trials at update 20000;
+    failures rank last; ties lower multiplier
+  seed: 12345
+  data_manifest: /workspace/ChronoFlow/output/iclr2027_fair_eicu_v1/protocol.json
+fair_evaluation:
+  samples: 256
+  batch_size: 32
+  sampling_steps: 100
+  seed: 9122026
+  calibration: /workspace/ChronoFlow/output/iclr2027_fair_eicu_v1/metric_calibration.json
+training_policy:
+  optimizer: adam
+  betas:
+  - 0.9
+  - 0.96
+  schedule: warmup_cosine
+  lr: 0.0008
+  weights: ema
+  clip_grad_norm: 1.0
+  kl_warmup: false
+  warmup_updates: 100
+  horizon: 150000

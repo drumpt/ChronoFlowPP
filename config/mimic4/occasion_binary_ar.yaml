@@ -1,0 +1,77 @@
+# occ_binary_ar on mimic4. Intensity(M,r) -> OccasionTime -> Panel -> Value.
+# mimic4_true = ICU cohort built with the MIMIC-III recipe (data/mimic4_preprocess.py):
+# 28 features, t=0 = ICU intime. max_events 1024 / max_occasions 256 cover 99.9%
+# of training stays (events/pt p99 756, p99.9 1028; occasions p99 159, max 423);
+# the rest are thinned to a time-uniform subset of their occasions
+# (occasion_utils.uniform_occasion_subset), not cut to the start of the stay.
+# batch 64 x accum 4 keeps the effective batch at 256.
+model:
+  target: models.occasion_flow.OccasionFlow
+  params:
+    seq_length: 2880
+    feature_size: 28
+    max_events: 1024
+    max_occasions: 256
+    panel_head: binary_ar
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 4
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 10
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 605
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/min
+      file_prefix: mimic4
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/min
+      file_prefix: mimic4
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 64
+  sample_size: 64
+  shuffle: true
+evaluation:
+  fake_file: 1min

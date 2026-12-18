@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/czi-ai/FlexTPP",
+  "commit": "e2c77088392ae62b75be440fb0cfb33547c046c2",
+  "local_changes": [
+    "model.py",
+    "data/base.py: retained batch contract, removed unused Lightning data module",
+    "model.py: shifted previous modality consistently with previous token"
+  ],
+  "status": "core imported; adapters/tests determine task support",
+  "dependencies": {
+    "FrEIA": "421249652c478b3f240f124f69eb5777b6a76bf2"
+  },
+  "adapter_changes": [
+    "EHR feature/EOS, zero-gap, log-positive-gap, value grammar",
+    "Categorical support restricted by field",
+    "Per-token categorical loss instead of broadcasting scalar mean",
+    "Exact KV-cache decoding, checked against full-prefix transformer",
+    "Minute-grid projection of positive gaps"
+  ]
+}

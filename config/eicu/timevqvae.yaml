@@ -1,0 +1,83 @@
+model:
+  type: baseline
+  target: models.baselines.timevqvae.TimeVQVAE
+  params:
+    seq_length: 24
+    feature_size: 11
+    num_classes: 2
+    n_fft: 4
+    init_dim: 4
+    hid_dim: 128
+    downsampled_width_l: 8
+    downsampled_width_h: 32
+    encoder_n_resnet_blocks: 2
+    decoder_n_resnet_blocks: 2
+    codebook_size_l: 1024
+    codebook_size_h: 1024
+    codebook_dim: 8
+    kmeans_init: true
+    transformer_embedding_dim: 32
+    lf_prior_hidden_dim: 128
+    lf_prior_n_layers: 4
+    lf_prior_heads: 2
+    lf_prior_ff_mult: 1
+    lf_prior_use_rmsnorm: true
+    lf_prior_p_unconditional: 0.2
+    lf_prior_model_dropout: 0.3
+    lf_prior_emb_dropout: 0.3
+    hf_prior_hidden_dim: 32
+    hf_prior_n_layers: 1
+    hf_prior_heads: 1
+    hf_prior_ff_mult: 1
+    hf_prior_use_rmsnorm: true
+    hf_prior_p_unconditional: 0.2
+    hf_prior_model_dropout: 0.3
+    hf_prior_emb_dropout: 0.3
+    lf_choice_temperature: 10.0
+    hf_choice_temperature: 0.0
+    lf_num_sampling_steps: 10
+    hf_num_sampling_steps: 10
+    cfg_scale: 1.0
+    stage1_steps: 20000
+    lr_stage1: 0.005
+    lr_stage2: 0.005
+    weight_decay: 0.0
+solver:
+  max_epochs: 2500
+  checkpoint:
+    interval_epochs: 20
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  val_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 1024
+  sample_size: 64
+  shuffle: true
+  use_class_balanced_sampler: false
+sampling:
+  sample_batch_size: 32

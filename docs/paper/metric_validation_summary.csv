@@ -1,0 +1,626 @@
+dataset,metric,kind,level,n,mean,std,complete,replicate_unit
+eicu,CoOb,count_dropout,0.0,1,0.048341870702995324,,True,single shared control
+eicu,CoOb,count_dropout,0.25,3,0.5287062458307026,0.0015538546434310395,True,corruption realization
+eicu,CoOb,count_dropout,0.5,3,0.9527779726082456,0.0024469659057539746,True,corruption realization
+eicu,CoOb,count_dropout,0.75,3,1.306981815250478,0.0007194805575381877,True,corruption realization
+eicu,CoOb,count_dropout,1.0,3,1.5865232831545202,0.000572703534207656,True,corruption realization
+eicu,CoOb,time_jitter,0.0,1,0.048341870702995324,,True,single shared control
+eicu,CoOb,time_jitter,0.25,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,time_jitter,0.5,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,time_jitter,0.75,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,time_jitter,1.0,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,coob_shift,0.0,1,0.048341870702995324,,True,single shared control
+eicu,CoOb,coob_shift,0.25,3,1.3898830387430035,0.003304064044307594,True,corruption realization
+eicu,CoOb,coob_shift,0.5,3,1.7941284623993046,0.0046095802229150756,True,corruption realization
+eicu,CoOb,coob_shift,0.75,3,1.93780671888739,0.003109501447647328,True,corruption realization
+eicu,CoOb,coob_shift,1.0,3,1.9746088004156386,0.0004031476874212242,True,corruption realization
+eicu,CoOb,value_noise,0.0,1,0.048341870702995324,,True,single shared control
+eicu,CoOb,value_noise,0.25,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,value_noise,0.5,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,value_noise,0.75,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,value_noise,1.0,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,cross_feature_shuffle,0.0,1,0.048341870702995324,,True,single shared control
+eicu,CoOb,cross_feature_shuffle,0.25,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,cross_feature_shuffle,0.5,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,cross_feature_shuffle,0.75,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,CoOb,cross_feature_shuffle,1.0,3,0.04834187070299532,8.498374721940739e-18,True,corruption realization
+eicu,Pattern-MMD,count_dropout,0.0,1,3.175115351394808e-05,,True,single shared control
+eicu,Pattern-MMD,count_dropout,0.25,3,0.0054966246679356194,3.7471004531436554e-05,True,corruption realization
+eicu,Pattern-MMD,count_dropout,0.5,3,0.026254264648048586,0.00017478157772638802,True,corruption realization
+eicu,Pattern-MMD,count_dropout,0.75,3,0.06656291465795998,0.00014538839734168553,True,corruption realization
+eicu,Pattern-MMD,count_dropout,1.0,3,0.13028028336808103,0.0003816831002619836,True,corruption realization
+eicu,Pattern-MMD,time_jitter,0.0,1,3.175115351394808e-05,,True,single shared control
+eicu,Pattern-MMD,time_jitter,0.25,3,0.00016023911071768224,2.6789618475754904e-05,True,corruption realization
+eicu,Pattern-MMD,time_jitter,0.5,3,0.0018175649016087074,0.00011216658875782595,True,corruption realization
+eicu,Pattern-MMD,time_jitter,0.75,3,0.006080164942999788,5.2250918341591414e-05,True,corruption realization
+eicu,Pattern-MMD,time_jitter,1.0,3,0.013238563192348396,0.0001797190122606362,True,corruption realization
+eicu,Pattern-MMD,coob_shift,0.0,1,3.175115351394808e-05,,True,single shared control
+eicu,Pattern-MMD,coob_shift,0.25,3,0.0007081650187794608,3.985291541657338e-05,True,corruption realization
+eicu,Pattern-MMD,coob_shift,0.5,3,0.002749995860404475,0.00010195894384704925,True,corruption realization
+eicu,Pattern-MMD,coob_shift,0.75,3,0.0057440111349051914,0.00023993008238802464,True,corruption realization
+eicu,Pattern-MMD,coob_shift,1.0,3,0.009629582960293185,0.00029287377096771147,True,corruption realization
+eicu,Pattern-MMD,value_noise,0.0,1,3.175115351394808e-05,,True,single shared control
+eicu,Pattern-MMD,value_noise,0.25,3,3.175115351417013e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,value_noise,0.5,3,3.175115351417013e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,value_noise,0.75,3,3.175115351417013e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,value_noise,1.0,3,3.175115351417013e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,cross_feature_shuffle,0.0,1,3.175115351394808e-05,,True,single shared control
+eicu,Pattern-MMD,cross_feature_shuffle,0.25,3,3.175115351394808e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,cross_feature_shuffle,0.5,3,3.175115351394808e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,cross_feature_shuffle,0.75,3,3.175115351394808e-05,0.0,True,corruption realization
+eicu,Pattern-MMD,cross_feature_shuffle,1.0,3,3.175115351394808e-05,0.0,True,corruption realization
+eicu,Transition-MMD,count_dropout,0.0,1,0.0004710234647547546,,True,single shared control
+eicu,Transition-MMD,count_dropout,0.25,3,0.0013484642037760368,8.166785406767242e-05,True,corruption realization
+eicu,Transition-MMD,count_dropout,0.5,3,0.00539367801702267,2.9370397174835696e-05,True,corruption realization
+eicu,Transition-MMD,count_dropout,0.75,3,0.014855390701600307,0.00012569791308366358,True,corruption realization
+eicu,Transition-MMD,count_dropout,1.0,3,0.03414352822357602,0.0003265999095706272,True,corruption realization
+eicu,Transition-MMD,time_jitter,0.0,1,0.0004710234647547546,,True,single shared control
+eicu,Transition-MMD,time_jitter,0.25,3,0.016324204584123387,0.0001658268274719988,True,corruption realization
+eicu,Transition-MMD,time_jitter,0.5,3,0.02244589765557814,0.00041057384189998323,True,corruption realization
+eicu,Transition-MMD,time_jitter,0.75,3,0.02997053656530277,0.00030667098791176015,True,corruption realization
+eicu,Transition-MMD,time_jitter,1.0,3,0.040457799762819276,0.00037455404392500397,True,corruption realization
+eicu,Transition-MMD,coob_shift,0.0,1,0.0004710234647547546,,True,single shared control
+eicu,Transition-MMD,coob_shift,0.25,3,0.0005287050954825693,1.9524787108712756e-05,True,corruption realization
+eicu,Transition-MMD,coob_shift,0.5,3,0.000668473577730289,2.423819121081659e-05,True,corruption realization
+eicu,Transition-MMD,coob_shift,0.75,3,0.0008837668083790301,6.757737168792372e-05,True,corruption realization
+eicu,Transition-MMD,coob_shift,1.0,3,0.0011861403219716755,4.806304867288204e-05,True,corruption realization
+eicu,Transition-MMD,value_noise,0.0,1,0.0004710234647547546,,True,single shared control
+eicu,Transition-MMD,value_noise,0.25,3,0.0004667827275859483,1.2395541138113507e-05,True,corruption realization
+eicu,Transition-MMD,value_noise,0.5,3,0.0006240476155886487,2.5371752634957953e-05,True,corruption realization
+eicu,Transition-MMD,value_noise,0.75,3,0.001376850014228065,4.4912928010555235e-05,True,corruption realization
+eicu,Transition-MMD,value_noise,1.0,3,0.0032971974778199125,8.181312754052154e-05,True,corruption realization
+eicu,Transition-MMD,cross_feature_shuffle,0.0,1,0.0004710234647547546,,True,single shared control
+eicu,Transition-MMD,cross_feature_shuffle,0.25,3,0.00046914945009881383,1.8573412376024573e-05,True,corruption realization
+eicu,Transition-MMD,cross_feature_shuffle,0.5,3,0.00048625745957444076,1.9704355819498092e-05,True,corruption realization
+eicu,Transition-MMD,cross_feature_shuffle,0.75,3,0.000514093148344362,2.0151212401082488e-05,True,corruption realization
+eicu,Transition-MMD,cross_feature_shuffle,1.0,3,0.000551755711683455,3.930347340454977e-05,True,corruption realization
+eicu,Feature-Value-W1,count_dropout,0.0,1,0.031766306528403544,,True,single shared control
+eicu,Feature-Value-W1,count_dropout,0.25,3,0.031952070878331726,0.0010780994672648086,True,corruption realization
+eicu,Feature-Value-W1,count_dropout,0.5,3,0.03283666497086786,0.000813619701403695,True,corruption realization
+eicu,Feature-Value-W1,count_dropout,0.75,3,0.03357179896876234,0.0004858226889765996,True,corruption realization
+eicu,Feature-Value-W1,count_dropout,1.0,3,0.03581915547758524,0.0028806231549708605,True,corruption realization
+eicu,Feature-Value-W1,time_jitter,0.0,1,0.031766306528403544,,True,single shared control
+eicu,Feature-Value-W1,time_jitter,0.25,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,time_jitter,0.5,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,time_jitter,0.75,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,time_jitter,1.0,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,coob_shift,0.0,1,0.031766306528403544,,True,single shared control
+eicu,Feature-Value-W1,coob_shift,0.25,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,coob_shift,0.5,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,coob_shift,0.75,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,coob_shift,1.0,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,value_noise,0.0,1,0.031766306528403544,,True,single shared control
+eicu,Feature-Value-W1,value_noise,0.25,3,0.05366599359267524,0.00013059176091254857,True,corruption realization
+eicu,Feature-Value-W1,value_noise,0.5,3,0.06807885808764275,0.00014018971251727718,True,corruption realization
+eicu,Feature-Value-W1,value_noise,0.75,3,0.09622553745775192,0.00073279420266423,True,corruption realization
+eicu,Feature-Value-W1,value_noise,1.0,3,0.13879386691024312,0.0010114004914536059,True,corruption realization
+eicu,Feature-Value-W1,cross_feature_shuffle,0.0,1,0.031766306528403544,,True,single shared control
+eicu,Feature-Value-W1,cross_feature_shuffle,0.25,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,cross_feature_shuffle,0.5,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,cross_feature_shuffle,0.75,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Feature-Value-W1,cross_feature_shuffle,1.0,3,0.031766306528403544,0.0,True,corruption realization
+eicu,Set-Correlational,count_dropout,0.0,1,0.036624725634074186,,True,single shared control
+eicu,Set-Correlational,count_dropout,0.25,3,0.03695026199363335,0.00029677608760678923,True,corruption realization
+eicu,Set-Correlational,count_dropout,0.5,3,0.037179402474392026,0.0003497138101359036,True,corruption realization
+eicu,Set-Correlational,count_dropout,0.75,3,0.03931493049744946,0.0030322555780156577,True,corruption realization
+eicu,Set-Correlational,count_dropout,1.0,3,0.03889985416906145,0.0031076906459037014,True,corruption realization
+eicu,Set-Correlational,time_jitter,0.0,1,0.036624725634074186,,True,single shared control
+eicu,Set-Correlational,time_jitter,0.25,3,0.0370679011685404,0.001692884150735955,True,corruption realization
+eicu,Set-Correlational,time_jitter,0.5,3,0.039400502823079546,0.001693810948309622,True,corruption realization
+eicu,Set-Correlational,time_jitter,0.75,3,0.042098476038978316,0.0020196581217719256,True,corruption realization
+eicu,Set-Correlational,time_jitter,1.0,3,0.04410616921276808,0.0018993873865747008,True,corruption realization
+eicu,Set-Correlational,coob_shift,0.0,1,0.036624725634074186,,True,single shared control
+eicu,Set-Correlational,coob_shift,0.25,3,0.04118903674846255,0.0017745823246822642,True,corruption realization
+eicu,Set-Correlational,coob_shift,0.5,3,0.045221757875210176,0.002221992769335289,True,corruption realization
+eicu,Set-Correlational,coob_shift,0.75,3,0.05060262831021034,0.0030459827976070846,True,corruption realization
+eicu,Set-Correlational,coob_shift,1.0,3,0.05410776564456305,0.0008291855794408681,True,corruption realization
+eicu,Set-Correlational,value_noise,0.0,1,0.036624725634074186,,True,single shared control
+eicu,Set-Correlational,value_noise,0.25,3,0.03605269901673746,0.0004413298594182357,True,corruption realization
+eicu,Set-Correlational,value_noise,0.5,3,0.03562056161560667,0.001037415748402606,True,corruption realization
+eicu,Set-Correlational,value_noise,0.75,3,0.03771009754016014,0.0014360774358188207,True,corruption realization
+eicu,Set-Correlational,value_noise,1.0,3,0.04178736158424842,0.0016016433181748411,True,corruption realization
+eicu,Set-Correlational,cross_feature_shuffle,0.0,1,0.036624725634074186,,True,single shared control
+eicu,Set-Correlational,cross_feature_shuffle,0.25,3,0.05076535847809734,0.0012173919611783999,True,corruption realization
+eicu,Set-Correlational,cross_feature_shuffle,0.5,3,0.08652336269837113,0.006168898763495316,True,corruption realization
+eicu,Set-Correlational,cross_feature_shuffle,0.75,3,0.11023364504861381,0.006129640879329252,True,corruption realization
+eicu,Set-Correlational,cross_feature_shuffle,1.0,3,0.12134995252339693,0.005806232438298026,True,corruption realization
+activity,CoOb,count_dropout,0.0,1,0.07240516107859012,,True,single shared control
+activity,CoOb,count_dropout,0.25,3,0.2422137597352394,0.0011106151360819525,True,corruption realization
+activity,CoOb,count_dropout,0.5,3,0.430302808333167,0.003093075970182709,True,corruption realization
+activity,CoOb,count_dropout,0.75,3,0.5774517175973126,0.0008416440949166501,True,corruption realization
+activity,CoOb,count_dropout,1.0,3,0.6902272303371128,0.0011983190151122793,True,corruption realization
+activity,CoOb,time_jitter,0.0,1,0.07240516107859012,,True,single shared control
+activity,CoOb,time_jitter,0.25,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,time_jitter,0.5,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,time_jitter,0.75,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,time_jitter,1.0,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,coob_shift,0.0,1,0.07240516107859012,,True,single shared control
+activity,CoOb,coob_shift,0.25,3,0.5139600356564813,0.005621528268995748,True,corruption realization
+activity,CoOb,coob_shift,0.5,3,0.7195356917436436,0.0020314800328322404,True,corruption realization
+activity,CoOb,coob_shift,0.75,3,0.8090572564630243,0.0008329811154281499,True,corruption realization
+activity,CoOb,coob_shift,1.0,3,0.8346585027941206,0.0012112277540405642,True,corruption realization
+activity,CoOb,value_noise,0.0,1,0.07240516107859012,,True,single shared control
+activity,CoOb,value_noise,0.25,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,value_noise,0.5,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,value_noise,0.75,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,value_noise,1.0,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,cross_feature_shuffle,0.0,1,0.07240516107859012,,True,single shared control
+activity,CoOb,cross_feature_shuffle,0.25,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,cross_feature_shuffle,0.5,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,cross_feature_shuffle,0.75,3,0.07240516107859012,0.0,True,corruption realization
+activity,CoOb,cross_feature_shuffle,1.0,3,0.07240516107859012,0.0,True,corruption realization
+activity,Pattern-MMD,count_dropout,0.0,1,0.030119377943868653,,True,single shared control
+activity,Pattern-MMD,count_dropout,0.25,3,0.09423922321142915,0.0008788078910597395,True,corruption realization
+activity,Pattern-MMD,count_dropout,0.5,3,0.29060716335219394,0.005313514875425154,True,corruption realization
+activity,Pattern-MMD,count_dropout,0.75,3,0.5585518901146146,0.004092883069231015,True,corruption realization
+activity,Pattern-MMD,count_dropout,1.0,3,0.8402555153737437,0.0020166562182257993,True,corruption realization
+activity,Pattern-MMD,time_jitter,0.0,1,0.030119377943868653,,True,single shared control
+activity,Pattern-MMD,time_jitter,0.25,3,0.030037387921894993,9.784283755414625e-05,True,corruption realization
+activity,Pattern-MMD,time_jitter,0.5,3,0.05956147522856322,0.0014466383947312074,True,corruption realization
+activity,Pattern-MMD,time_jitter,0.75,3,0.10278648506616699,0.0012690698916172484,True,corruption realization
+activity,Pattern-MMD,time_jitter,1.0,3,0.15511095903064565,0.0018258694443078205,True,corruption realization
+activity,Pattern-MMD,coob_shift,0.0,1,0.030119377943868653,,True,single shared control
+activity,Pattern-MMD,coob_shift,0.25,3,0.02992199095861947,0.000146639921633234,True,corruption realization
+activity,Pattern-MMD,coob_shift,0.5,3,0.029866318661464348,0.00018331596045549988,True,corruption realization
+activity,Pattern-MMD,coob_shift,0.75,3,0.02971454784361227,0.00011035961481032395,True,corruption realization
+activity,Pattern-MMD,coob_shift,1.0,3,0.029637934705219433,0.00011705750665662574,True,corruption realization
+activity,Pattern-MMD,value_noise,0.0,1,0.030119377943868653,,True,single shared control
+activity,Pattern-MMD,value_noise,0.25,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,value_noise,0.5,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,value_noise,0.75,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,value_noise,1.0,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,cross_feature_shuffle,0.0,1,0.030119377943868653,,True,single shared control
+activity,Pattern-MMD,cross_feature_shuffle,0.25,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,cross_feature_shuffle,0.5,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,cross_feature_shuffle,0.75,3,0.030119377943868653,0.0,True,corruption realization
+activity,Pattern-MMD,cross_feature_shuffle,1.0,3,0.030119377943868653,0.0,True,corruption realization
+activity,Transition-MMD,count_dropout,0.0,1,0.0083968564096882,,True,single shared control
+activity,Transition-MMD,count_dropout,0.25,3,0.015216939954585154,0.00010849973526728895,True,corruption realization
+activity,Transition-MMD,count_dropout,0.5,3,0.045205699708280006,0.001316834808698865,True,corruption realization
+activity,Transition-MMD,count_dropout,0.75,3,0.10077995847083288,0.0016410363314315476,True,corruption realization
+activity,Transition-MMD,count_dropout,1.0,3,0.18680506826867319,0.0037865925221093597,True,corruption realization
+activity,Transition-MMD,time_jitter,0.0,1,0.0083968564096882,,True,single shared control
+activity,Transition-MMD,time_jitter,0.25,3,0.1695394735582346,0.0010191851813744987,True,corruption realization
+activity,Transition-MMD,time_jitter,0.5,3,0.19864934415348823,0.00105975713903632,True,corruption realization
+activity,Transition-MMD,time_jitter,0.75,3,0.2213245908127213,0.0029900872904968373,True,corruption realization
+activity,Transition-MMD,time_jitter,1.0,3,0.24095147531594396,0.000949529656890682,True,corruption realization
+activity,Transition-MMD,coob_shift,0.0,1,0.0083968564096882,,True,single shared control
+activity,Transition-MMD,coob_shift,0.25,3,0.008247600306407058,5.948490407586985e-05,True,corruption realization
+activity,Transition-MMD,coob_shift,0.5,3,0.008104530574369292,8.221128693072986e-05,True,corruption realization
+activity,Transition-MMD,coob_shift,0.75,3,0.007978355893176444,6.531143335646307e-05,True,corruption realization
+activity,Transition-MMD,coob_shift,1.0,3,0.007871013585037327,6.200520941733334e-05,True,corruption realization
+activity,Transition-MMD,value_noise,0.0,1,0.0083968564096882,,True,single shared control
+activity,Transition-MMD,value_noise,0.25,3,0.008294228377096547,1.4478823520123731e-05,True,corruption realization
+activity,Transition-MMD,value_noise,0.5,3,0.00813622605396587,2.933938225050183e-05,True,corruption realization
+activity,Transition-MMD,value_noise,0.75,3,0.008296885631105854,4.487776727446789e-05,True,corruption realization
+activity,Transition-MMD,value_noise,1.0,3,0.009282948754225251,6.188936847180006e-05,True,corruption realization
+activity,Transition-MMD,cross_feature_shuffle,0.0,1,0.0083968564096882,,True,single shared control
+activity,Transition-MMD,cross_feature_shuffle,0.25,3,0.008401343507670848,3.1520532298613795e-06,True,corruption realization
+activity,Transition-MMD,cross_feature_shuffle,0.5,3,0.008398367911246851,8.283201055079795e-06,True,corruption realization
+activity,Transition-MMD,cross_feature_shuffle,0.75,3,0.008389618938947031,1.3006561975578435e-05,True,corruption realization
+activity,Transition-MMD,cross_feature_shuffle,1.0,3,0.008367266936664336,1.3250301241433105e-05,True,corruption realization
+activity,Feature-Value-W1,count_dropout,0.0,1,0.08577474178271156,,True,single shared control
+activity,Feature-Value-W1,count_dropout,0.25,3,0.0852936075339168,0.0008650922289910102,True,corruption realization
+activity,Feature-Value-W1,count_dropout,0.5,3,0.08572187032751814,0.001270785803258929,True,corruption realization
+activity,Feature-Value-W1,count_dropout,0.75,3,0.0850659180777784,0.0016755665479147575,True,corruption realization
+activity,Feature-Value-W1,count_dropout,1.0,3,0.08613948722007536,0.0010297742928614174,True,corruption realization
+activity,Feature-Value-W1,time_jitter,0.0,1,0.08577474178271156,,True,single shared control
+activity,Feature-Value-W1,time_jitter,0.25,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,time_jitter,0.5,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,time_jitter,0.75,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,time_jitter,1.0,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,coob_shift,0.0,1,0.08577474178271156,,True,single shared control
+activity,Feature-Value-W1,coob_shift,0.25,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,coob_shift,0.5,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,coob_shift,0.75,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,coob_shift,1.0,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,value_noise,0.0,1,0.08577474178271156,,True,single shared control
+activity,Feature-Value-W1,value_noise,0.25,3,0.08599428209779013,0.0004111407165737378,True,corruption realization
+activity,Feature-Value-W1,value_noise,0.5,3,0.08973314379851234,0.0008795691865780502,True,corruption realization
+activity,Feature-Value-W1,value_noise,0.75,3,0.10129310112311603,0.0008747552895764896,True,corruption realization
+activity,Feature-Value-W1,value_noise,1.0,3,0.12366945595760852,0.0008878413565386526,True,corruption realization
+activity,Feature-Value-W1,cross_feature_shuffle,0.0,1,0.08577474178271156,,True,single shared control
+activity,Feature-Value-W1,cross_feature_shuffle,0.25,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,cross_feature_shuffle,0.5,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,cross_feature_shuffle,0.75,3,0.08577474178271156,0.0,True,corruption realization
+activity,Feature-Value-W1,cross_feature_shuffle,1.0,3,0.08577474178271156,0.0,True,corruption realization
+activity,Set-Correlational,count_dropout,0.0,1,0.0763195087133226,,True,single shared control
+activity,Set-Correlational,count_dropout,0.25,3,0.07507496422280673,0.0015532791252546364,True,corruption realization
+activity,Set-Correlational,count_dropout,0.5,3,0.07492929992617438,0.0014177096461502185,True,corruption realization
+activity,Set-Correlational,count_dropout,0.75,3,0.0745999488066111,0.0027893047124000446,True,corruption realization
+activity,Set-Correlational,count_dropout,1.0,3,0.07445122297490427,0.0036461241620243277,True,corruption realization
+activity,Set-Correlational,time_jitter,0.0,1,0.0763195087133226,,True,single shared control
+activity,Set-Correlational,time_jitter,0.25,3,0.0763222800709597,0.0005254628436440293,True,corruption realization
+activity,Set-Correlational,time_jitter,0.5,3,0.07659569300558153,0.00026246517098710254,True,corruption realization
+activity,Set-Correlational,time_jitter,0.75,3,0.07672358974202707,0.0004987336666787672,True,corruption realization
+activity,Set-Correlational,time_jitter,1.0,3,0.0773719710249904,0.00025452795168586287,True,corruption realization
+activity,Set-Correlational,coob_shift,0.0,1,0.0763195087133226,,True,single shared control
+activity,Set-Correlational,coob_shift,0.25,3,0.07709290067607195,0.0005748326232113355,True,corruption realization
+activity,Set-Correlational,coob_shift,0.5,3,0.07800845071951061,0.0005692486264920212,True,corruption realization
+activity,Set-Correlational,coob_shift,0.75,3,0.07885111129973428,0.00045364551265969434,True,corruption realization
+activity,Set-Correlational,coob_shift,1.0,3,0.07853162342354954,0.0003994771591721164,True,corruption realization
+activity,Set-Correlational,value_noise,0.0,1,0.0763195087133226,,True,single shared control
+activity,Set-Correlational,value_noise,0.25,3,0.07931035422893935,0.0003133279479539386,True,corruption realization
+activity,Set-Correlational,value_noise,0.5,3,0.08798302532142639,0.0004278442593294975,True,corruption realization
+activity,Set-Correlational,value_noise,0.75,3,0.10091001942003967,0.0005700176661937126,True,corruption realization
+activity,Set-Correlational,value_noise,1.0,3,0.11660042870549699,0.0009021985877834159,True,corruption realization
+activity,Set-Correlational,cross_feature_shuffle,0.0,1,0.0763195087133226,,True,single shared control
+activity,Set-Correlational,cross_feature_shuffle,0.25,3,0.1619311249259105,0.004766522505909824,True,corruption realization
+activity,Set-Correlational,cross_feature_shuffle,0.5,3,0.22983760261463948,0.0045585794671764105,True,corruption realization
+activity,Set-Correlational,cross_feature_shuffle,0.75,3,0.27407296197294095,0.0026121419982370582,True,corruption realization
+activity,Set-Correlational,cross_feature_shuffle,1.0,3,0.2902412529755297,0.005044188896227328,True,corruption realization
+p12,CoOb,count_dropout,0.0,1,0.0757037504937114,,True,single shared control
+p12,CoOb,count_dropout,0.25,3,0.48733657663435537,0.001140173468999607,True,corruption realization
+p12,CoOb,count_dropout,0.5,3,0.9024705928075987,0.0018606889682435002,True,corruption realization
+p12,CoOb,count_dropout,0.75,3,1.24029779961462,0.0017341969366693858,True,corruption realization
+p12,CoOb,count_dropout,1.0,3,1.4963711085284517,0.0005580239927576103,True,corruption realization
+p12,CoOb,time_jitter,0.0,1,0.0757037504937114,,True,single shared control
+p12,CoOb,time_jitter,0.25,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,time_jitter,0.5,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,time_jitter,0.75,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,time_jitter,1.0,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,coob_shift,0.0,1,0.0757037504937114,,True,single shared control
+p12,CoOb,coob_shift,0.25,3,1.3631972745672218,0.009199734524953793,True,corruption realization
+p12,CoOb,coob_shift,0.5,3,1.6898396392827386,0.0016255941953067297,True,corruption realization
+p12,CoOb,coob_shift,0.75,3,1.7976394503002975,0.0008578699581857503,True,corruption realization
+p12,CoOb,coob_shift,1.0,3,1.8244674319504892,9.742956213818103e-05,True,corruption realization
+p12,CoOb,value_noise,0.0,1,0.0757037504937114,,True,single shared control
+p12,CoOb,value_noise,0.25,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,value_noise,0.5,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,value_noise,0.75,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,value_noise,1.0,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,cross_feature_shuffle,0.0,1,0.0757037504937114,,True,single shared control
+p12,CoOb,cross_feature_shuffle,0.25,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,cross_feature_shuffle,0.5,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,cross_feature_shuffle,0.75,3,0.0757037504937114,0.0,True,corruption realization
+p12,CoOb,cross_feature_shuffle,1.0,3,0.0757037504937114,0.0,True,corruption realization
+p12,Pattern-MMD,count_dropout,0.0,1,0.0007368043073485708,,True,single shared control
+p12,Pattern-MMD,count_dropout,0.25,3,0.012058592703876547,4.754459355471316e-05,True,corruption realization
+p12,Pattern-MMD,count_dropout,0.5,3,0.05056828145169412,0.00016283099550170888,True,corruption realization
+p12,Pattern-MMD,count_dropout,0.75,3,0.11689820862752232,0.00039991237737059966,True,corruption realization
+p12,Pattern-MMD,count_dropout,1.0,3,0.20872373992883775,5.2956102126989665e-05,True,corruption realization
+p12,Pattern-MMD,time_jitter,0.0,1,0.0007368043073485708,,True,single shared control
+p12,Pattern-MMD,time_jitter,0.25,3,0.0010349024641926885,2.505980198952862e-05,True,corruption realization
+p12,Pattern-MMD,time_jitter,0.5,3,0.004255590090773771,8.551926302608703e-05,True,corruption realization
+p12,Pattern-MMD,time_jitter,0.75,3,0.011695420348601271,0.00010647330718236693,True,corruption realization
+p12,Pattern-MMD,time_jitter,1.0,3,0.02403860245647989,0.0001782469714552034,True,corruption realization
+p12,Pattern-MMD,coob_shift,0.0,1,0.0007368043073485708,,True,single shared control
+p12,Pattern-MMD,coob_shift,0.25,3,0.0008872765635760486,2.464838922571218e-05,True,corruption realization
+p12,Pattern-MMD,coob_shift,0.5,3,0.002298013300407279,4.52907757657992e-05,True,corruption realization
+p12,Pattern-MMD,coob_shift,0.75,3,0.004807049114349334,0.0001671461230811736,True,corruption realization
+p12,Pattern-MMD,coob_shift,1.0,3,0.008153515772041894,0.00011365627543286788,True,corruption realization
+p12,Pattern-MMD,value_noise,0.0,1,0.0007368043073485708,,True,single shared control
+p12,Pattern-MMD,value_noise,0.25,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,value_noise,0.5,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,value_noise,0.75,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,value_noise,1.0,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,cross_feature_shuffle,0.0,1,0.0007368043073485708,,True,single shared control
+p12,Pattern-MMD,cross_feature_shuffle,0.25,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,cross_feature_shuffle,0.5,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,cross_feature_shuffle,0.75,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Pattern-MMD,cross_feature_shuffle,1.0,3,0.0007368043073485708,0.0,True,corruption realization
+p12,Transition-MMD,count_dropout,0.0,1,0.0007173175374581651,,True,single shared control
+p12,Transition-MMD,count_dropout,0.25,3,0.0024906368805572114,0.0011628079116533766,True,corruption realization
+p12,Transition-MMD,count_dropout,0.5,3,0.0091831319370968,0.0024160307849704007,True,corruption realization
+p12,Transition-MMD,count_dropout,0.75,3,0.02690707146184924,0.011852581925836565,True,corruption realization
+p12,Transition-MMD,count_dropout,1.0,2,0.04723905830967605,0.014034778528318002,False,corruption realization
+p12,Transition-MMD,time_jitter,0.0,1,0.0007173175374581651,,True,single shared control
+p12,Transition-MMD,time_jitter,0.25,3,0.017845780457370525,0.00017579153674655062,True,corruption realization
+p12,Transition-MMD,time_jitter,0.5,3,0.026850693270650927,0.0008237007182538494,True,corruption realization
+p12,Transition-MMD,time_jitter,0.75,3,0.035388144589617254,0.00046985720366197434,True,corruption realization
+p12,Transition-MMD,time_jitter,1.0,3,0.04583869685786141,4.861597383751503e-05,True,corruption realization
+p12,Transition-MMD,coob_shift,0.0,1,0.0007173175374581651,,True,single shared control
+p12,Transition-MMD,coob_shift,0.25,3,0.000815082868897955,3.2800440329524454e-05,True,corruption realization
+p12,Transition-MMD,coob_shift,0.5,3,0.001012895238691014,6.863700604552316e-05,True,corruption realization
+p12,Transition-MMD,coob_shift,0.75,3,0.0013634721339045423,0.00014326949346602552,True,corruption realization
+p12,Transition-MMD,coob_shift,1.0,3,0.0017240247129034015,7.253498339213904e-05,True,corruption realization
+p12,Transition-MMD,value_noise,0.0,1,0.0007173175374581651,,True,single shared control
+p12,Transition-MMD,value_noise,0.25,3,0.0007373710850489562,1.5193962916920741e-05,True,corruption realization
+p12,Transition-MMD,value_noise,0.5,3,0.0010138550492445196,3.8797025085961596e-05,True,corruption realization
+p12,Transition-MMD,value_noise,0.75,3,0.0022617243815094075,8.047754327134808e-05,True,corruption realization
+p12,Transition-MMD,value_noise,1.0,3,0.005171804425846089,0.0001538333169919552,True,corruption realization
+p12,Transition-MMD,cross_feature_shuffle,0.0,1,0.0007173175374581651,,True,single shared control
+p12,Transition-MMD,cross_feature_shuffle,0.25,3,0.0007200906693811132,2.3404072534530445e-06,True,corruption realization
+p12,Transition-MMD,cross_feature_shuffle,0.5,3,0.0007256426065250037,1.0939229447199921e-05,True,corruption realization
+p12,Transition-MMD,cross_feature_shuffle,0.75,3,0.0007760289770082828,2.4807148836791546e-05,True,corruption realization
+p12,Transition-MMD,cross_feature_shuffle,1.0,3,0.000824732309022118,1.2074944841879813e-05,True,corruption realization
+p12,Feature-Value-W1,count_dropout,0.0,1,0.03826424095010492,,True,single shared control
+p12,Feature-Value-W1,count_dropout,0.25,3,0.03867529471699357,0.0008005586403174807,True,corruption realization
+p12,Feature-Value-W1,count_dropout,0.5,3,0.03964406249766641,0.0011255904680522613,True,corruption realization
+p12,Feature-Value-W1,count_dropout,0.75,3,0.04167078829566987,0.0014075063430428179,True,corruption realization
+p12,Feature-Value-W1,count_dropout,1.0,3,0.04376006649762467,0.0016545477923454767,True,corruption realization
+p12,Feature-Value-W1,time_jitter,0.0,1,0.03826424095010492,,True,single shared control
+p12,Feature-Value-W1,time_jitter,0.25,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,time_jitter,0.5,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,time_jitter,0.75,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,time_jitter,1.0,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,coob_shift,0.0,1,0.03826424095010492,,True,single shared control
+p12,Feature-Value-W1,coob_shift,0.25,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,coob_shift,0.5,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,coob_shift,0.75,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,coob_shift,1.0,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,value_noise,0.0,1,0.03826424095010492,,True,single shared control
+p12,Feature-Value-W1,value_noise,0.25,3,0.0579731032196825,0.00026064451841580354,True,corruption realization
+p12,Feature-Value-W1,value_noise,0.5,3,0.07964044773609813,0.0009081827909401463,True,corruption realization
+p12,Feature-Value-W1,value_noise,0.75,3,0.11385477210076612,0.0013992741606399814,True,corruption realization
+p12,Feature-Value-W1,value_noise,1.0,3,0.16130478284573288,0.0015179166041302615,True,corruption realization
+p12,Feature-Value-W1,cross_feature_shuffle,0.0,1,0.03826424095010492,,True,single shared control
+p12,Feature-Value-W1,cross_feature_shuffle,0.25,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,cross_feature_shuffle,0.5,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,cross_feature_shuffle,0.75,3,0.03826424095010492,0.0,True,corruption realization
+p12,Feature-Value-W1,cross_feature_shuffle,1.0,3,0.03826424095010492,0.0,True,corruption realization
+p12,Set-Correlational,count_dropout,0.0,1,0.043204134351972415,,True,single shared control
+p12,Set-Correlational,count_dropout,0.25,0,,,False,corruption realization
+p12,Set-Correlational,count_dropout,0.5,0,,,False,corruption realization
+p12,Set-Correlational,count_dropout,0.75,0,,,False,corruption realization
+p12,Set-Correlational,count_dropout,1.0,0,,,False,corruption realization
+p12,Set-Correlational,time_jitter,0.0,1,0.043204134351972415,,True,single shared control
+p12,Set-Correlational,time_jitter,0.25,2,0.04356806249524591,0.000528703600947096,False,corruption realization
+p12,Set-Correlational,time_jitter,0.5,2,0.0454159224067683,3.5883630231856186e-05,False,corruption realization
+p12,Set-Correlational,time_jitter,0.75,3,0.04706885722433606,0.00015475348648100415,True,corruption realization
+p12,Set-Correlational,time_jitter,1.0,2,0.04828559038455561,0.0003406489857743077,False,corruption realization
+p12,Set-Correlational,coob_shift,0.0,1,0.043204134351972415,,True,single shared control
+p12,Set-Correlational,coob_shift,0.25,0,,,False,corruption realization
+p12,Set-Correlational,coob_shift,0.5,0,,,False,corruption realization
+p12,Set-Correlational,coob_shift,0.75,0,,,False,corruption realization
+p12,Set-Correlational,coob_shift,1.0,0,,,False,corruption realization
+p12,Set-Correlational,value_noise,0.0,1,0.043204134351972415,,True,single shared control
+p12,Set-Correlational,value_noise,0.25,3,0.04288510705620219,0.0003105590433068368,True,corruption realization
+p12,Set-Correlational,value_noise,0.5,3,0.04254710736220244,0.0004951716901212571,True,corruption realization
+p12,Set-Correlational,value_noise,0.75,3,0.04343790300439553,0.0005208318521853771,True,corruption realization
+p12,Set-Correlational,value_noise,1.0,3,0.045485864992498716,0.0005408430971294672,True,corruption realization
+p12,Set-Correlational,cross_feature_shuffle,0.0,1,0.043204134351972415,,True,single shared control
+p12,Set-Correlational,cross_feature_shuffle,0.25,3,0.05524508892327817,0.0013481670639804034,True,corruption realization
+p12,Set-Correlational,cross_feature_shuffle,0.5,3,0.07237142653238109,0.0014381646192829433,True,corruption realization
+p12,Set-Correlational,cross_feature_shuffle,0.75,3,0.08446777487942185,0.0009425222154937653,True,corruption realization
+p12,Set-Correlational,cross_feature_shuffle,1.0,3,0.0920034805308776,0.002098876230494436,True,corruption realization
+mimic3,CoOb,count_dropout,0.0,1,0.019259223335261606,,True,single shared control
+mimic3,CoOb,count_dropout,0.25,3,0.7507153484632246,0.0016129345349049887,True,corruption realization
+mimic3,CoOb,count_dropout,0.5,3,1.3872090351129547,0.0012475156801587724,True,corruption realization
+mimic3,CoOb,count_dropout,0.75,3,1.9066770473115777,0.00029530981220641855,True,corruption realization
+mimic3,CoOb,count_dropout,1.0,3,2.304708755995563,0.0015906389198661797,True,corruption realization
+mimic3,CoOb,time_jitter,0.0,1,0.019259223335261606,,True,single shared control
+mimic3,CoOb,time_jitter,0.25,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,time_jitter,0.5,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,time_jitter,0.75,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,time_jitter,1.0,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,coob_shift,0.0,1,0.019259223335261606,,True,single shared control
+mimic3,CoOb,coob_shift,0.25,3,2.1360309190717484,0.00592059244309155,True,corruption realization
+mimic3,CoOb,coob_shift,0.5,3,2.6106950736890915,0.0012091275810727008,True,corruption realization
+mimic3,CoOb,coob_shift,0.75,3,2.769127289576945,0.00015464963964593385,True,corruption realization
+mimic3,CoOb,coob_shift,1.0,3,2.806587925044863,0.0002555265836743133,True,corruption realization
+mimic3,CoOb,value_noise,0.0,1,0.019259223335261606,,True,single shared control
+mimic3,CoOb,value_noise,0.25,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,value_noise,0.5,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,value_noise,0.75,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,value_noise,1.0,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,cross_feature_shuffle,0.0,1,0.019259223335261606,,True,single shared control
+mimic3,CoOb,cross_feature_shuffle,0.25,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,cross_feature_shuffle,0.5,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,cross_feature_shuffle,0.75,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,CoOb,cross_feature_shuffle,1.0,3,0.019259223335261606,0.0,True,corruption realization
+mimic3,Pattern-MMD,count_dropout,0.0,1,0.00020018117426690019,,True,single shared control
+mimic3,Pattern-MMD,count_dropout,0.25,3,0.03795319527305178,2.192990661729646e-05,True,corruption realization
+mimic3,Pattern-MMD,count_dropout,0.5,3,0.1552903543102845,0.0002183965713639831,True,corruption realization
+mimic3,Pattern-MMD,count_dropout,0.75,3,0.34991381691655454,0.0006105523701680062,True,corruption realization
+mimic3,Pattern-MMD,count_dropout,1.0,3,0.60334469320513,0.0013979421346122878,True,corruption realization
+mimic3,Pattern-MMD,time_jitter,0.0,1,0.00020018117426690019,,True,single shared control
+mimic3,Pattern-MMD,time_jitter,0.25,3,0.0014861232585798856,6.692314988659143e-05,True,corruption realization
+mimic3,Pattern-MMD,time_jitter,0.5,3,0.013101817176340402,0.0003354379573313834,True,corruption realization
+mimic3,Pattern-MMD,time_jitter,0.75,3,0.03953117173257866,0.0007373727897766881,True,corruption realization
+mimic3,Pattern-MMD,time_jitter,1.0,3,0.08254290165318512,0.0012152268728639966,True,corruption realization
+mimic3,Pattern-MMD,coob_shift,0.0,1,0.00020018117426690019,,True,single shared control
+mimic3,Pattern-MMD,coob_shift,0.25,3,0.002670877864435021,0.00018463745433809829,True,corruption realization
+mimic3,Pattern-MMD,coob_shift,0.5,3,0.007604794503410117,0.00020077636489435548,True,corruption realization
+mimic3,Pattern-MMD,coob_shift,0.75,3,0.01416908362611946,0.00028476578367755165,True,corruption realization
+mimic3,Pattern-MMD,coob_shift,1.0,3,0.0216158819433309,0.00033155762754913295,True,corruption realization
+mimic3,Pattern-MMD,value_noise,0.0,1,0.00020018117426690019,,True,single shared control
+mimic3,Pattern-MMD,value_noise,0.25,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,value_noise,0.5,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,value_noise,0.75,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,value_noise,1.0,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,cross_feature_shuffle,0.0,1,0.00020018117426690019,,True,single shared control
+mimic3,Pattern-MMD,cross_feature_shuffle,0.25,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,cross_feature_shuffle,0.5,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,cross_feature_shuffle,0.75,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Pattern-MMD,cross_feature_shuffle,1.0,3,0.00020018117426690019,0.0,True,corruption realization
+mimic3,Transition-MMD,count_dropout,0.0,1,0.00018787087857604793,,True,single shared control
+mimic3,Transition-MMD,count_dropout,0.25,3,0.0015070464238694542,4.789934581090697e-05,True,corruption realization
+mimic3,Transition-MMD,count_dropout,0.5,3,0.00553693974745535,0.00010017638914152523,True,corruption realization
+mimic3,Transition-MMD,count_dropout,0.75,3,0.013766897265911375,0.00015788426962694228,True,corruption realization
+mimic3,Transition-MMD,count_dropout,1.0,3,0.027987743239808894,0.0004684431153650844,True,corruption realization
+mimic3,Transition-MMD,time_jitter,0.0,1,0.00018787087857604793,,True,single shared control
+mimic3,Transition-MMD,time_jitter,0.25,3,0.010017403751947125,0.00025522307594664996,True,corruption realization
+mimic3,Transition-MMD,time_jitter,0.5,3,0.016128947464057904,0.0001290303732871602,True,corruption realization
+mimic3,Transition-MMD,time_jitter,0.75,3,0.023028839641870625,0.0006113977749245424,True,corruption realization
+mimic3,Transition-MMD,time_jitter,1.0,3,0.030543286646028633,0.00040653302395270277,True,corruption realization
+mimic3,Transition-MMD,coob_shift,0.0,1,0.00018787087857604793,,True,single shared control
+mimic3,Transition-MMD,coob_shift,0.25,3,0.00014117817103085457,1.212088825938231e-05,True,corruption realization
+mimic3,Transition-MMD,coob_shift,0.5,3,0.00018524094812589448,6.6718382087067955e-06,True,corruption realization
+mimic3,Transition-MMD,coob_shift,0.75,3,0.00028638124275597623,3.487190524042793e-06,True,corruption realization
+mimic3,Transition-MMD,coob_shift,1.0,3,0.00044316352803587994,2.1561551941742194e-05,True,corruption realization
+mimic3,Transition-MMD,value_noise,0.0,1,0.00018787087857604793,,True,single shared control
+mimic3,Transition-MMD,value_noise,0.25,3,0.00019991470955633907,4.97672142738265e-06,True,corruption realization
+mimic3,Transition-MMD,value_noise,0.5,3,0.000431048216533171,1.1844321200213263e-05,True,corruption realization
+mimic3,Transition-MMD,value_noise,0.75,3,0.0013879836288778757,2.537663113564945e-05,True,corruption realization
+mimic3,Transition-MMD,value_noise,1.0,3,0.0037030167288236077,5.5156919669863076e-05,True,corruption realization
+mimic3,Transition-MMD,cross_feature_shuffle,0.0,1,0.00018787087857604793,,True,single shared control
+mimic3,Transition-MMD,cross_feature_shuffle,0.25,3,0.00019365680991579023,5.381563048843044e-06,True,corruption realization
+mimic3,Transition-MMD,cross_feature_shuffle,0.5,3,0.00020356632849534363,1.1161893484989842e-05,True,corruption realization
+mimic3,Transition-MMD,cross_feature_shuffle,0.75,3,0.00023061230264763224,1.1661974546306281e-05,True,corruption realization
+mimic3,Transition-MMD,cross_feature_shuffle,1.0,3,0.00027251989653118543,1.097853799397605e-05,True,corruption realization
+mimic3,Feature-Value-W1,count_dropout,0.0,1,0.024048354694354606,,True,single shared control
+mimic3,Feature-Value-W1,count_dropout,0.25,3,0.02419509774935442,0.000990890261845613,True,corruption realization
+mimic3,Feature-Value-W1,count_dropout,0.5,3,0.02473953722409902,0.0009809838440327518,True,corruption realization
+mimic3,Feature-Value-W1,count_dropout,0.75,3,0.02589483490197461,0.0005434801976853622,True,corruption realization
+mimic3,Feature-Value-W1,count_dropout,1.0,3,0.026501114051590034,0.0005358065320554806,True,corruption realization
+mimic3,Feature-Value-W1,time_jitter,0.0,1,0.024048354694354606,,True,single shared control
+mimic3,Feature-Value-W1,time_jitter,0.25,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,time_jitter,0.5,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,time_jitter,0.75,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,time_jitter,1.0,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,coob_shift,0.0,1,0.024048354694354606,,True,single shared control
+mimic3,Feature-Value-W1,coob_shift,0.25,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,coob_shift,0.5,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,coob_shift,0.75,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,coob_shift,1.0,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,value_noise,0.0,1,0.024048354694354606,,True,single shared control
+mimic3,Feature-Value-W1,value_noise,0.25,3,0.041777308383344,0.00011387146283894159,True,corruption realization
+mimic3,Feature-Value-W1,value_noise,0.5,3,0.058799566894276734,3.6230845233227115e-05,True,corruption realization
+mimic3,Feature-Value-W1,value_noise,0.75,3,0.09186025627695292,0.00017311464128050245,True,corruption realization
+mimic3,Feature-Value-W1,value_noise,1.0,3,0.13818179155030902,0.00034176975553276207,True,corruption realization
+mimic3,Feature-Value-W1,cross_feature_shuffle,0.0,1,0.024048354694354606,,True,single shared control
+mimic3,Feature-Value-W1,cross_feature_shuffle,0.25,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,cross_feature_shuffle,0.5,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,cross_feature_shuffle,0.75,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Feature-Value-W1,cross_feature_shuffle,1.0,3,0.024048354694354606,0.0,True,corruption realization
+mimic3,Set-Correlational,count_dropout,0.0,1,0.022212117626401733,,True,single shared control
+mimic3,Set-Correlational,count_dropout,0.25,3,0.022929972873308373,2.289886885151882e-05,True,corruption realization
+mimic3,Set-Correlational,count_dropout,0.5,3,0.023701982521156937,0.00032775350123902464,True,corruption realization
+mimic3,Set-Correlational,count_dropout,0.75,3,0.025503117679649828,0.0005929916654967294,True,corruption realization
+mimic3,Set-Correlational,count_dropout,1.0,3,0.02917482709861055,0.0009136649568883972,True,corruption realization
+mimic3,Set-Correlational,time_jitter,0.0,1,0.022212117626401733,,True,single shared control
+mimic3,Set-Correlational,time_jitter,0.25,3,0.02346811112930383,0.0002086203458694874,True,corruption realization
+mimic3,Set-Correlational,time_jitter,0.5,3,0.02494603119016427,0.00015457522739901756,True,corruption realization
+mimic3,Set-Correlational,time_jitter,0.75,3,0.026655156407560044,0.0003981948406632125,True,corruption realization
+mimic3,Set-Correlational,time_jitter,1.0,3,0.02775518600717283,0.00025477689655708423,True,corruption realization
+mimic3,Set-Correlational,coob_shift,0.0,1,0.022212117626401733,,True,single shared control
+mimic3,Set-Correlational,coob_shift,0.25,3,0.02559200793639264,0.0003421870630226059,True,corruption realization
+mimic3,Set-Correlational,coob_shift,0.5,3,0.03193011976787927,0.00035393611767397376,True,corruption realization
+mimic3,Set-Correlational,coob_shift,0.75,3,0.03744324369294569,0.0004579383054917233,True,corruption realization
+mimic3,Set-Correlational,coob_shift,1.0,3,0.03957816705171712,0.0001737506962167433,True,corruption realization
+mimic3,Set-Correlational,value_noise,0.0,1,0.022212117626401733,,True,single shared control
+mimic3,Set-Correlational,value_noise,0.25,3,0.022226662452781553,4.2650677043978064e-05,True,corruption realization
+mimic3,Set-Correlational,value_noise,0.5,3,0.02284858645167054,0.0001530405822841989,True,corruption realization
+mimic3,Set-Correlational,value_noise,0.75,3,0.025208507860784185,0.0002747109705850169,True,corruption realization
+mimic3,Set-Correlational,value_noise,1.0,3,0.029610965741761447,0.0003841902026096501,True,corruption realization
+mimic3,Set-Correlational,cross_feature_shuffle,0.0,1,0.022212117626401733,,True,single shared control
+mimic3,Set-Correlational,cross_feature_shuffle,0.25,3,0.04442695662699975,0.0003584290311376885,True,corruption realization
+mimic3,Set-Correlational,cross_feature_shuffle,0.5,3,0.07182713055590094,0.0014808835166945818,True,corruption realization
+mimic3,Set-Correlational,cross_feature_shuffle,0.75,3,0.08974105368558309,0.0014712517523751431,True,corruption realization
+mimic3,Set-Correlational,cross_feature_shuffle,1.0,3,0.09774212587265758,0.0011407733495114843,True,corruption realization
+mimic4,CoOb,count_dropout,0.0,1,0.011904722589936629,,True,single shared control
+mimic4,CoOb,count_dropout,0.25,3,0.5379489693906768,0.002280625378541044,True,corruption realization
+mimic4,CoOb,count_dropout,0.5,3,0.9847727712891121,0.0011176937020390544,True,corruption realization
+mimic4,CoOb,count_dropout,0.75,3,1.346655235850088,0.0010096974839226172,True,corruption realization
+mimic4,CoOb,count_dropout,1.0,3,1.6248477068154237,0.0008689761008069025,True,corruption realization
+mimic4,CoOb,time_jitter,0.0,1,0.011904722589936629,,True,single shared control
+mimic4,CoOb,time_jitter,0.25,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,time_jitter,0.5,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,time_jitter,0.75,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,time_jitter,1.0,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,coob_shift,0.0,1,0.011904722589936629,,True,single shared control
+mimic4,CoOb,coob_shift,0.25,3,1.4738902519344421,0.0057703310887404925,True,corruption realization
+mimic4,CoOb,coob_shift,0.5,3,1.840925407609033,0.0009394772416245322,True,corruption realization
+mimic4,CoOb,coob_shift,0.75,3,1.9687535762531756,0.0005082953286312694,True,corruption realization
+mimic4,CoOb,coob_shift,1.0,3,1.9997663597729092,0.00017655792056566372,True,corruption realization
+mimic4,CoOb,value_noise,0.0,1,0.011904722589936629,,True,single shared control
+mimic4,CoOb,value_noise,0.25,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,value_noise,0.5,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,value_noise,0.75,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,value_noise,1.0,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,cross_feature_shuffle,0.0,1,0.011904722589936629,,True,single shared control
+mimic4,CoOb,cross_feature_shuffle,0.25,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,cross_feature_shuffle,0.5,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,cross_feature_shuffle,0.75,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,CoOb,cross_feature_shuffle,1.0,3,0.011904722589936629,0.0,True,corruption realization
+mimic4,Pattern-MMD,count_dropout,0.0,1,0.0,,True,single shared control
+mimic4,Pattern-MMD,count_dropout,0.25,3,0.05039034772317397,0.00040300187321647363,True,corruption realization
+mimic4,Pattern-MMD,count_dropout,0.5,3,0.20174823070992054,0.0007181828134273975,True,corruption realization
+mimic4,Pattern-MMD,count_dropout,0.75,3,0.4372742428836907,0.0009707441104336842,True,corruption realization
+mimic4,Pattern-MMD,count_dropout,1.0,3,0.7223995946920634,0.0007708382215078573,True,corruption realization
+mimic4,Pattern-MMD,time_jitter,0.0,1,0.0,,True,single shared control
+mimic4,Pattern-MMD,time_jitter,0.25,3,0.0014274887923397817,1.8653848543640307e-05,True,corruption realization
+mimic4,Pattern-MMD,time_jitter,0.5,3,0.014341049240469564,0.00025040382159832747,True,corruption realization
+mimic4,Pattern-MMD,time_jitter,0.75,3,0.0452220654523822,0.0005066860174508011,True,corruption realization
+mimic4,Pattern-MMD,time_jitter,1.0,3,0.0957097906516516,0.000641729761158718,True,corruption realization
+mimic4,Pattern-MMD,coob_shift,0.0,1,0.0,,True,single shared control
+mimic4,Pattern-MMD,coob_shift,0.25,3,0.0014247014737023278,2.77757178107381e-05,True,corruption realization
+mimic4,Pattern-MMD,coob_shift,0.5,3,0.005510294014719512,0.0001415743662870332,True,corruption realization
+mimic4,Pattern-MMD,coob_shift,0.75,3,0.011570858732419254,0.0001522955262700339,True,corruption realization
+mimic4,Pattern-MMD,coob_shift,1.0,3,0.019142863949795624,0.00022314207828140419,True,corruption realization
+mimic4,Pattern-MMD,value_noise,0.0,1,0.0,,True,single shared control
+mimic4,Pattern-MMD,value_noise,0.25,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,value_noise,0.5,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,value_noise,0.75,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,value_noise,1.0,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,cross_feature_shuffle,0.0,1,0.0,,True,single shared control
+mimic4,Pattern-MMD,cross_feature_shuffle,0.25,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,cross_feature_shuffle,0.5,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,cross_feature_shuffle,0.75,3,0.0,0.0,True,corruption realization
+mimic4,Pattern-MMD,cross_feature_shuffle,1.0,3,0.0,0.0,True,corruption realization
+mimic4,Transition-MMD,count_dropout,0.0,1,6.66904729844177e-05,,True,single shared control
+mimic4,Transition-MMD,count_dropout,0.25,3,0.0010477070862329608,2.932438864597883e-05,True,corruption realization
+mimic4,Transition-MMD,count_dropout,0.5,3,0.0047610377106403375,0.00012367511114098415,True,corruption realization
+mimic4,Transition-MMD,count_dropout,0.75,3,0.013038037281494918,0.0002151492869771076,True,corruption realization
+mimic4,Transition-MMD,count_dropout,1.0,3,0.028592098388587183,0.00024062494657037183,True,corruption realization
+mimic4,Transition-MMD,time_jitter,0.0,1,6.66904729844177e-05,,True,single shared control
+mimic4,Transition-MMD,time_jitter,0.25,3,0.01139828224897893,0.00010551390166807937,True,corruption realization
+mimic4,Transition-MMD,time_jitter,0.5,3,0.01884380919838859,0.0004357331673624587,True,corruption realization
+mimic4,Transition-MMD,time_jitter,0.75,3,0.026025066264143814,0.0003952698645626976,True,corruption realization
+mimic4,Transition-MMD,time_jitter,1.0,3,0.03381659452914106,0.0008056610018515956,True,corruption realization
+mimic4,Transition-MMD,coob_shift,0.0,1,6.66904729844177e-05,,True,single shared control
+mimic4,Transition-MMD,coob_shift,0.25,3,0.0001240772146274906,6.246708021077117e-06,True,corruption realization
+mimic4,Transition-MMD,coob_shift,0.5,3,0.0002646010688128568,1.532108944292982e-05,True,corruption realization
+mimic4,Transition-MMD,coob_shift,0.75,3,0.000488348942369144,2.1015478486001954e-05,True,corruption realization
+mimic4,Transition-MMD,coob_shift,1.0,3,0.0008338977614017604,7.0705733613402065e-06,True,corruption realization
+mimic4,Transition-MMD,value_noise,0.0,1,6.66904729844177e-05,,True,single shared control
+mimic4,Transition-MMD,value_noise,0.25,3,8.455238161483197e-05,2.4817361072725546e-06,True,corruption realization
+mimic4,Transition-MMD,value_noise,0.5,3,0.00032482480421258675,5.782773591252629e-06,True,corruption realization
+mimic4,Transition-MMD,value_noise,0.75,3,0.0012687044599582024,1.8372411288698638e-05,True,corruption realization
+mimic4,Transition-MMD,value_noise,1.0,3,0.003523624963795784,2.4878247617106915e-05,True,corruption realization
+mimic4,Transition-MMD,cross_feature_shuffle,0.0,1,6.66904729844177e-05,,True,single shared control
+mimic4,Transition-MMD,cross_feature_shuffle,0.25,3,7.354316363280968e-05,1.5500538836660352e-06,True,corruption realization
+mimic4,Transition-MMD,cross_feature_shuffle,0.5,3,9.102960874784751e-05,6.846506526798526e-06,True,corruption realization
+mimic4,Transition-MMD,cross_feature_shuffle,0.75,3,0.00010847529784855476,1.547340098428914e-05,True,corruption realization
+mimic4,Transition-MMD,cross_feature_shuffle,1.0,3,0.00014434849468673651,1.007080449158116e-05,True,corruption realization
+mimic4,Feature-Value-W1,count_dropout,0.0,1,0.021088857905536575,,True,single shared control
+mimic4,Feature-Value-W1,count_dropout,0.25,3,0.02152392146580787,0.000247245066124265,True,corruption realization
+mimic4,Feature-Value-W1,count_dropout,0.5,3,0.02179494526118,0.0005297099480062475,True,corruption realization
+mimic4,Feature-Value-W1,count_dropout,0.75,3,0.022511877103091462,0.0014882400983486487,True,corruption realization
+mimic4,Feature-Value-W1,count_dropout,1.0,3,0.02398402751788888,0.0017395403172254975,True,corruption realization
+mimic4,Feature-Value-W1,time_jitter,0.0,1,0.021088857905536575,,True,single shared control
+mimic4,Feature-Value-W1,time_jitter,0.25,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,time_jitter,0.5,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,time_jitter,0.75,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,time_jitter,1.0,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,coob_shift,0.0,1,0.021088857905536575,,True,single shared control
+mimic4,Feature-Value-W1,coob_shift,0.25,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,coob_shift,0.5,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,coob_shift,0.75,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,coob_shift,1.0,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,value_noise,0.0,1,0.021088857905536575,,True,single shared control
+mimic4,Feature-Value-W1,value_noise,0.25,3,0.04063263148269152,8.476368777418935e-05,True,corruption realization
+mimic4,Feature-Value-W1,value_noise,0.5,3,0.06182959821129982,0.00018311930070867235,True,corruption realization
+mimic4,Feature-Value-W1,value_noise,0.75,3,0.09853877902910395,0.00037933054596810015,True,corruption realization
+mimic4,Feature-Value-W1,value_noise,1.0,3,0.1476157916254692,0.000516461084537667,True,corruption realization
+mimic4,Feature-Value-W1,cross_feature_shuffle,0.0,1,0.021088857905536575,,True,single shared control
+mimic4,Feature-Value-W1,cross_feature_shuffle,0.25,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,cross_feature_shuffle,0.5,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,cross_feature_shuffle,0.75,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Feature-Value-W1,cross_feature_shuffle,1.0,3,0.021088857905536575,0.0,True,corruption realization
+mimic4,Set-Correlational,count_dropout,0.0,1,0.021218137680889662,,True,single shared control
+mimic4,Set-Correlational,count_dropout,0.25,3,0.021802068953491557,0.00021416317689525573,True,corruption realization
+mimic4,Set-Correlational,count_dropout,0.5,3,0.02273960836161203,0.00039595670640025013,True,corruption realization
+mimic4,Set-Correlational,count_dropout,0.75,3,0.024373651279431294,0.0007689806651721506,True,corruption realization
+mimic4,Set-Correlational,count_dropout,1.0,3,0.026272601990164623,0.000299427157305997,True,corruption realization
+mimic4,Set-Correlational,time_jitter,0.0,1,0.021218137680889662,,True,single shared control
+mimic4,Set-Correlational,time_jitter,0.25,3,0.02106561137068431,0.0005521471364673661,True,corruption realization
+mimic4,Set-Correlational,time_jitter,0.5,3,0.021777782677888675,0.0003513861641026579,True,corruption realization
+mimic4,Set-Correlational,time_jitter,0.75,3,0.022414003114423653,0.00019139117904379277,True,corruption realization
+mimic4,Set-Correlational,time_jitter,1.0,3,0.023169398603663575,0.0005496014653996811,True,corruption realization
+mimic4,Set-Correlational,coob_shift,0.0,1,0.021218137680889662,,True,single shared control
+mimic4,Set-Correlational,coob_shift,0.25,3,0.022991829759360632,0.0009767592262273658,True,corruption realization
+mimic4,Set-Correlational,coob_shift,0.5,3,0.028428721210440155,0.0006095432771030271,True,corruption realization
+mimic4,Set-Correlational,coob_shift,0.75,3,0.03353440108140776,0.0009119139933041363,True,corruption realization
+mimic4,Set-Correlational,coob_shift,1.0,3,0.03531310871289043,0.00044970591045418086,True,corruption realization
+mimic4,Set-Correlational,value_noise,0.0,1,0.021218137680889662,,True,single shared control
+mimic4,Set-Correlational,value_noise,0.25,3,0.021195442696676458,5.524100624170535e-05,True,corruption realization
+mimic4,Set-Correlational,value_noise,0.5,3,0.022004277553855662,0.00013201124730866556,True,corruption realization
+mimic4,Set-Correlational,value_noise,0.75,3,0.024212356582466028,0.00022205285755149892,True,corruption realization
+mimic4,Set-Correlational,value_noise,1.0,3,0.02808327626647686,0.00034053726836929507,True,corruption realization
+mimic4,Set-Correlational,cross_feature_shuffle,0.0,1,0.021218137680889662,,True,single shared control
+mimic4,Set-Correlational,cross_feature_shuffle,0.25,3,0.04076611940829732,0.0005450826979610515,True,corruption realization
+mimic4,Set-Correlational,cross_feature_shuffle,0.5,3,0.06612521158019154,0.0009583124923347532,True,corruption realization
+mimic4,Set-Correlational,cross_feature_shuffle,0.75,3,0.08282634023353332,0.0006777943075920789,True,corruption realization
+mimic4,Set-Correlational,cross_feature_shuffle,1.0,3,0.0902264457178887,0.0004286948514366362,True,corruption realization

@@ -1,0 +1,78 @@
+model:
+  target: models.baselines.diffusionts.DiffusionTS
+  params:
+    seq_length: 228
+    feature_size: 12
+    n_layer_enc: 3
+    n_layer_dec: 2
+    d_model: 64
+    timesteps: 500
+    sampling_timesteps: 100
+    loss_type: l1
+    beta_schedule: cosine
+    n_heads: 4
+    mlp_hidden_times: 4
+    attn_pd: 0.0
+    resid_pd: 0.0
+    kernel_size: 1
+    padding_size: 0
+classifier:
+  target: models.classifier.Classifier
+  params:
+    seq_length: 228
+    feature_size: 12
+    num_classes: 2
+    n_layer_enc: 3
+    n_embd: 64
+    n_heads: 4
+    mlp_hidden_times: 4
+    attn_pd: 0.0
+    resid_pd: 0.0
+    max_len: 228
+    num_head_channels: 8
+solver:
+  base_lr: 1.0e-05
+  max_epochs: 10000
+  gradient_accumulate_every: 1
+  save_cycle: 10000
+  ema:
+    decay: 0.995
+    update_interval: 10
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 3000
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 500
+      verbose: false
+dataloader:
+  train_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+      quantize: none
+  test_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+      quantize: none
+  batch_size: 256
+  sample_size: 2048
+  shuffle: true
+evaluation:
+  fake_file: 1min

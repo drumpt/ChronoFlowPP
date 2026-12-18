@@ -1,0 +1,59 @@
+model:
+  type: baseline
+  target: models.baselines.tfm.TFM
+  params:
+    seq_length: 228
+    feature_size: 12
+    num_classes: 7
+    label_embed_dim: 16
+    hidden_width: 256
+    memory: 4
+    sigma: 0.01
+    sde_noise: 0.1
+    inner_steps: 2
+    lr: 0.0001
+    weight_decay: 0.0
+solver:
+  max_epochs: 10000
+  checkpoint:
+    interval_epochs: 20
+dataloader:
+  train_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+      quantize: none
+  val_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+      quantize: none
+  test_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+      quantize: none
+  batch_size: 1024
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+sampling:
+  sample_batch_size: 256
+evaluation:
+  fake_file: 1min

@@ -1,0 +1,183 @@
+% Appendix text for the final main-table and metric-validation protocols.
+% The independent-training statement includes collaborator-confirmed ChronoFlow runs.
+% Do not extend it to ablations or oracle interventions without their run records.
+\subsection{Random Seeds and Repetitions}
+\label{app:seed-protocol}
+We distinguish randomness in model training, generation, metric
+computation, and controlled corruption.
+For the main comparison, we use three independently trained models
+with seeds $12345$, $12346$, and $12347$ for each method.
+Training seeds control model initialization and stochastic training
+operations, while sampling seeds control generation from the resulting
+checkpoints. We report the mean and sample standard deviation over
+these three runs. This variation includes training and generation
+randomness rather than isolating training variability alone.
+The dataset partitions remain fixed across repetitions.
+
+For the final Set-Discr. reevaluation, the classifier seed is fixed
+at $12345$ across generator runs. It controls classifier initialization,
+stochastic optimization, and internal data splitting.
+Real and generated samples are split independently using this seed
+and an offset of one, respectively. Approximately $20\%$ of each set
+is reserved for classifier testing. A further $10\%$ of each outer
+training split is held out for validation, using seed offsets of
+$101$ and $102$ for real and generated samples.
+We train for $100$ epochs with a learning rate of $3\times10^{-4}$
+and batch size $256$, selecting the checkpoint with the lowest
+validation binary cross-entropy, evaluated every five epochs and
+at the final epoch. The classifier test split is used only after
+checkpoint selection. This is validation-based checkpoint selection,
+not termination of training before the epoch budget is completed.
+The reported standard deviation therefore does not measure variation
+across independently seeded evaluation classifiers.
+
+In metric validation, seeds $12345$, $12346$, and $12347$ instead
+control three corruption realizations on the same real control set.
+No generator is retrained. We keep metric-internal randomness fixed,
+including the seed used for transition subsampling.
+The uncorrupted control is evaluated once and shared across
+corruption types and repetitions.
+A fixed seed does not by itself guarantee identical results across
+hardware or software environments, so the code, input samples,
+calibration, and numerical execution settings must also be matched.
+
+\subsection{Controlled Corruptions}
+\label{app:corruption-protocol}
+We compare the full real test set with an equally sized real control
+set drawn from training data, excluding records used for metric
+calibration. We corrupt only the control set and keep the reference,
+normalization, and calibration fixed.
+Experiments cover Activity, eICU, P12, MIMIC-III, and MIMIC-IV,
+using severity levels $s\in\{0,0.25,0.5,0.75,1\}$.
+Let $B_{itf}$ denote the observation mask and $X_{itf}$ an observed
+value, where $i$, $t$, and $f$ index samples, timestamps, and features.
+Let $L$ denote the number of timestamp indices in the observation
+window. Observed zeros remain observations, and missingness is
+always determined by the mask.
+For each operator and corruption seed, the random number generator
+is reinitialized at each severity to reuse the underlying random
+draws where applicable.
+
+\paragraph{Count dropout.}
+Each observed entry is independently removed with probability $0.6s$,
+so that $B'_{itf}=B_{itf}\mathbb{1}[U_{itf}\geq0.6s]$ for
+$U_{itf}\sim\mathrm{Uniform}(0,1)$.
+Deleted entries are masked out rather than treated as observed zeros.
+The deletion sets are nested across severity levels for a fixed seed.
+At $s=1$, the expected retained fraction is $40\%$.
+This corruption targets Pattern-MMD$^2$, but also changes
+co-observation and temporal-transition statistics.
+
+\paragraph{Co-observation shift.}
+Each sample--feature trajectory is selected independently with
+probability $s$. Its values and mask are circularly shifted together
+by an integer offset drawn uniformly from $\{1,\ldots,L-1\}$.
+This preserves each sample's feature counts and feature-value
+multisets while changing alignment across features.
+We pair this corruption with CoOb. Circular wrapping can also
+change temporal-transition statistics.
+
+\paragraph{Time jitter.}
+Each occupied timestamp is assigned a desired destination
+\[
+\widetilde{t}
+=\operatorname{clip}\!\left(
+\operatorname{round}(t+0.25Ls\epsilon),0,L-1\right),
+\qquad \epsilon\sim\mathcal{N}(0,1).
+\]
+We process original timestamps in ascending order and assign each
+occasion to the nearest unused timestamp, breaking distance ties
+in favor of the smaller index.
+The entire occasion, including its mask and values, moves together.
+This preserves feature counts, panel multisets, and feature-value
+multisets, but can change gaps and occasion order.
+We pair this corruption with Trans-MMD$^2$.
+Clipping and collision resolution mean that the realized displacement
+is not exactly Gaussian.
+
+\paragraph{Value noise.}
+We add independent Gaussian noise to observed entries only,
+\[
+X'_{itf}=X_{itf}+0.5s\epsilon_{itf},
+\qquad \epsilon_{itf}\sim\mathcal{N}(0,1),
+\qquad B_{itf}=1.
+\]
+Noise is applied in the fixed normalized units of the evaluation
+cache, without renormalization or clipping afterward.
+The observation pattern remains unchanged.
+We pair this corruption with Value-W1, although value transitions
+and cross-feature relationships may also change.
+
+\paragraph{Feature shuffle.}
+For each feature separately, we group samples with the same number
+of observations. Within a group of size $n$, we randomly order the
+samples and select the first $\lfloor sn\rfloor$.
+When at least two samples are selected, their complete ordered
+value sequences are exchanged using a cyclic donor assignment.
+Each recipient retains its observation times and mask.
+This preserves the feature-wise value multiset and the multiset
+of adjacent value pairs across samples, while disrupting
+cross-feature associations. It does not permute feature identities.
+Groups with fewer than two selected samples remain unchanged.
+We pair this corruption with Set-Corr.
+Gap--value associations can change even though ordered value pairs
+are preserved, so Trans-MMD$^2$ need not remain invariant.
+
+\paragraph{Response aggregation.}
+Let $q_{dkc}(s)$ denote the mean over available, defined scores
+from the three corruption realizations for dataset $d$, metric $k$, corruption $c$, and
+positive severity $s$. At $s=0$, it denotes the shared uncorrupted
+control score. For the designated corruption $c_k$, we compute
+\[
+A_{dk}(s)=
+\frac{q_{dkc_k}(s)-q_{dkc_k}(0)}
+     {q_{dkc_k}(1)-q_{dkc_k}(0)}.
+\]
+Curves are averaged equally across datasets, with shading showing
+the sample standard deviation across normalized dataset curves.
+It does not represent the standard deviation across corruption
+seeds or a confidence interval.
+Curves with undefined endpoints or an endpoint difference below
+$10^{-15}$ in absolute value are excluded.
+The normalized endpoint is one by construction, so sensitivity
+must be assessed from the raw changes and intermediate responses.
+
+For the heatmap, we first compute positive endpoint increases
+\[
+\Delta_{dkc}=\max\{q_{dkc}(1)-q_{dkc}(0),0\},
+\qquad
+H_{dkc}=\frac{\Delta_{dkc}}
+{\max_{c'\in\mathcal{C}}\Delta_{dkc'}} ,
+\]
+where $\mathcal{C}$ contains the five displayed corruptions.
+We then average $H_{dkc}$ equally across datasets for each cell.
+A maximum increase no greater than $10^{-15}$ is represented by
+a zero row. Undefined scores are retained as missing rather than
+interpreted as evidence of zero response.
+In P12, some corrupted sets lack sufficient support for a metric.
+Set-Corr. is undefined for all three realizations under positive
+count dropout and co-observation shift. One realization is undefined
+for Set-Corr. under time jitter at $s=0.25$, $0.5$, and $1$, and
+for Trans-MMD$^2$ under count dropout at $s=1$.
+These means use only defined scores, and heatmap cells omit datasets
+with undefined endpoint changes. All designated sensitivity curves
+retain three realizations at each positive severity on all five
+datasets.
+The designated target does not determine the denominator and is
+not forced to one. Heatmap colors compare relative positive
+responses within a metric, not absolute magnitudes across metrics.
+These responses measure sensitivity and cross-effects rather than
+guaranteeing specificity to a single failure mode.
+
+The figure includes the five direct metrics and excludes Set-Discr.
+For the two MMD metrics, reported squared U-statistic estimates
+are clipped at zero, with signed estimates retained separately.
+A displayed zero therefore does not establish equality of the
+underlying distributions.
+
+% Caption text for the metric-validation portion of the combined figure.
+% (c) Target-corruption responses, normalized by each dataset's endpoint
+% change and averaged across five datasets. Shading denotes one standard
+% deviation across datasets. (d) Positive endpoint responses normalized
+% within each dataset and metric, then averaged across datasets.
+% Red outlines mark designated metric--corruption pairs.

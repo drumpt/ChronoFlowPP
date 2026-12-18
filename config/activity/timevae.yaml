@@ -1,0 +1,54 @@
+model:
+  type: baseline
+  target: models.baselines.timevae.TimeVAE
+  params:
+    seq_length: 228
+    feature_size: 12
+    num_classes: 7
+    latent_dim: 64
+    hidden_dim: 64
+    n_blocks: 3
+    lr: 0.001
+    kl_weight: 1.0
+solver:
+  max_epochs: 10000
+  checkpoint:
+    interval_epochs: 10
+dataloader:
+  train_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+      quantize: none
+  val_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+      quantize: none
+  test_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+      quantize: none
+  batch_size: 256
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+evaluation:
+  fake_file: 1min

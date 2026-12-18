@@ -1,0 +1,67 @@
+# Custom full-joint composition; starting settings, not a tuned run config.
+# Data and solver settings inherited unchanged from the existing mTAN config.
+model:
+  target: models.baselines.lognormmix_mtan.MarkedLogNormMixMTAN
+  params:
+    seq_length: 228
+    feature_size: 12
+    max_events: 600
+    max_occasions: 228
+    hidden_size: 128
+    mixtures: 8
+    value_params:
+      iwae_samples: 5
+      obs_std: 0.1
+  type: irregular
+solver:
+  base_lr: 0.001
+  max_epochs: 10000
+  gradient_accumulate_every: 1
+  use_amp: false
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 5000
+    max_keep: 5
+  training_policy:
+    optimizer: adam
+    betas:
+    - 0.9
+    - 0.999
+    schedule: constant
+    lr: 0.001
+    weights: raw
+    clip_grad_norm: null
+    kl_warmup: true
+dataloader:
+  train_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+      quantize: none
+  test_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+      quantize: none
+  batch_size: 1024
+  sample_size: 1024
+  shuffle: true
+sampling:
+  mode: full_joint
+  sampling_steps: 100
+  sample_batch_size: 32
+evaluation:
+  fake_file: default

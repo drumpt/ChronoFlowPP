@@ -1,0 +1,53 @@
+{
+  "datasets": {
+    "eicu": {
+      "cache": "inputs/eicu/events.npz",
+      "cache_sha256": "74ab7fcece23d981ac9e37268cf009f2ec94d8347e42d03ebcd203122eb2a472",
+      "calibration_sha256": "c26405e907bf2a6c1fc1acbbd2c755bf8d79a1db25a80d253962b6c24fd4bc21",
+      "samples": 4739,
+      "features": 11,
+      "window": 1440
+    },
+    "activity": {
+      "cache": "inputs/activity/events.npz",
+      "cache_sha256": "0a86894c18ec5aa3e070d459eaa73bb9a4c555e96e5380016c7852726007716e",
+      "calibration_sha256": "5fac9c5b42008f7cf85d40d48d1425578dc32c0fa0fe7985e2ffc912a5294623",
+      "samples": 478,
+      "features": 12,
+      "window": 228
+    },
+    "p12": {
+      "cache": "inputs/p12/events.npz",
+      "cache_sha256": "997f68e60d3b6610f56538776dc1bec4bbdc21e67ef5952a0d74909de2984012",
+      "calibration_sha256": "bcb4a2b0cdffc8829d5530d30cff7be29cb297599296b27cfc87dbbca1668244",
+      "samples": 2397,
+      "features": 35,
+      "window": 2880
+    },
+    "mimic3": {
+      "cache": "inputs/mimic3/events.npz",
+      "cache_sha256": "46695f12a7e6bf4a497d223e4d55539ab337f959a318c7f145085546e590b248",
+      "calibration_sha256": "cebf4bcac2976d2e5dfdeea0bf59bd0c81acea7f953d73b20b9f2444934ff336",
+      "samples": 3844,
+      "features": 28,
+      "window": 2880
+    },
+    "mimic4": {
+      "cache": "inputs/mimic4/events.npz",
+      "cache_sha256": "cee46ba12d3757e24545736e4d2bcd4ec4b41153bd8ae3b948660f9c67b41863",
+      "calibration_sha256": "f50776f0125e6b5e2e81f5ca289b20b67beb1872d432141777c413a5aec09021",
+      "samples": 4955,
+      "features": 28,
+      "window": 2880
+    }
+  },
+  "source_hashes": {
+    "utils/paper_metrics.py": "6baf4de1dcbc470917a9563a7be0aa5f3f2c765fc36fa3caaab8c64e96947e15",
+    "utils/set_metrics.py": "6b529e96408beee0a140bb8f8c0c02288e29f00528783716669dd765c037d202"
+  },
+  "archived_source_hashes": {
+    "utils/paper_metrics.py": "6baf4de1dcbc470917a9563a7be0aa5f3f2c765fc36fa3caaab8c64e96947e15",
+    "utils/set_metrics.py": "f7ec3374e59e1ee66d39d571cbd76967f5086b93290f0b1cb5a1f059c767718c"
+  },
+  "notes": "Metric executable AST matches the archived implementation after excluding docstrings. Source hashes refer to the current checkout bytes; never replace hashes without an explicit audit."
+}

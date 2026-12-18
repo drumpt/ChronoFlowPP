@@ -1,0 +1,73 @@
+# Occasion generator, PanelHead=binary_ar + spike-and-slab IntensityFlow.
+# Intensity(M,r) -> OccasionTime(tau) -> Panel(b) -> Value.
+# Trained through utils/solver.Trainer so checkpoints/EMA/scheduler are the
+# same as every other model here.
+model:
+  target: models.occasion_flow.OccasionFlow
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    max_occasions: 128
+    panel_head: binary_ar
+    intensity_head: spike_slab
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 2   # batch 128 x 2 = effective 256, same as the baseline; halves activation memory (shared GPU)
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 10
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+  max_epochs: 2500
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 256
+  shuffle: true
+evaluation:
+  fake_file: 1min

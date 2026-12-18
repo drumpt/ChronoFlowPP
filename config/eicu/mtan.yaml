@@ -1,0 +1,63 @@
+# Model integration only; dataloader copied verbatim from config/eicu/occasion_binary_ar.yaml.
+# Requires the original main data paths/schema; no transferred-data fallback.
+# Starting model/training settings, not retuned results.
+model:
+  target: models.baselines.irregular_vae.MTANValue
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    max_occasions: 128
+    iwae_samples: 5
+    obs_std: 0.1
+  type: irregular
+solver:
+  base_lr: 0.001
+  max_epochs: 2500
+  gradient_accumulate_every: 1
+  use_amp: false
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 5000
+    max_keep: 5
+  training_policy:
+    optimizer: adam
+    betas:
+    - 0.9
+    - 0.999
+    schedule: constant
+    lr: 0.001
+    weights: raw
+    clip_grad_norm: null
+    kl_warmup: true
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 256
+  sample_size: 256
+  shuffle: true
+sampling:
+  mode: value_given_pattern
+  sampling_steps: 100
+  sample_batch_size: 32
+evaluation:
+  fake_file: 1min

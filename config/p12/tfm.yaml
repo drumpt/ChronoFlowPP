@@ -1,0 +1,59 @@
+model:
+  type: baseline
+  target: models.baselines.tfm.TFM
+  params:
+    seq_length: 2880
+    feature_size: 35
+    num_classes: 2
+    label_embed_dim: 16
+    hidden_width: 256
+    memory: 64
+    sigma: 0.01
+    sde_noise: 0.1
+    inner_steps: 4
+    lr: 0.0001
+    weight_decay: 0.0
+solver:
+  max_epochs: 2500
+  checkpoint:
+    interval_epochs: 20
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/physionet12/min
+      file_prefix: physionet12
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  val_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/physionet12/min
+      file_prefix: physionet12
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/physionet12/min
+      file_prefix: physionet12
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 1024
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+sampling:
+  sample_batch_size: 256
+evaluation:
+  fake_file: 1min

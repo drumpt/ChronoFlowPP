@@ -1,0 +1,67 @@
+# Custom full-joint composition; starting settings, not a tuned run config.
+# Data and solver settings inherited unchanged from the existing mTAN config.
+model:
+  target: models.baselines.lognormmix_mtan.MarkedLogNormMixMTAN
+  params:
+    seq_length: 2880
+    feature_size: 28
+    max_events: 1024
+    max_occasions: 256
+    hidden_size: 128
+    mixtures: 8
+    value_params:
+      iwae_samples: 5
+      obs_std: 0.1
+  type: irregular
+solver:
+  base_lr: 0.001
+  max_epochs: 605
+  gradient_accumulate_every: 4
+  use_amp: false
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 5000
+    max_keep: 5
+  training_policy:
+    optimizer: adam
+    betas:
+    - 0.9
+    - 0.999
+    schedule: constant
+    lr: 0.001
+    weights: raw
+    clip_grad_norm: null
+    kl_warmup: true
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/min
+      file_prefix: mimic4
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic4/min
+      file_prefix: mimic4
+      window: 2880
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 64
+  sample_size: 64
+  shuffle: true
+sampling:
+  mode: full_joint
+  sampling_steps: 100
+  sample_batch_size: 32
+evaluation:
+  fake_file: 1min

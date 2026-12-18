@@ -1,0 +1,67 @@
+source_table,itemid,feature,dict_label,dict_fluid_or_dbsource
+LABEVENTS,50868,ANION GAP,Anion Gap,Blood
+LABEVENTS,50862,ALBUMIN,Albumin,Blood
+LABEVENTS,50882,BICARBONATE,Bicarbonate,Blood
+LABEVENTS,50885,BILIRUBIN,"Bilirubin, Total",Blood
+LABEVENTS,50912,CREATININE,Creatinine,Blood
+LABEVENTS,50806,CHLORIDE,"Chloride, Whole Blood",Blood
+LABEVENTS,50902,CHLORIDE,Chloride,Blood
+LABEVENTS,50809,GLUCOSE,Glucose,Blood
+LABEVENTS,50931,GLUCOSE,Glucose,Blood
+LABEVENTS,50810,HEMATOCRIT,"Hematocrit, Calculated",Blood
+LABEVENTS,51221,HEMATOCRIT,Hematocrit,Blood
+LABEVENTS,50811,HEMOGLOBIN,Hemoglobin,Blood
+LABEVENTS,51222,HEMOGLOBIN,Hemoglobin,Blood
+LABEVENTS,50813,LACTATE,Lactate,Blood
+LABEVENTS,50960,MAGNESIUM,Magnesium,Blood
+LABEVENTS,50970,PHOSPHATE,Phosphate,Blood
+LABEVENTS,51265,PLATELET,Platelet Count,Blood
+LABEVENTS,50822,POTASSIUM,"Potassium, Whole Blood",Blood
+LABEVENTS,50971,POTASSIUM,Potassium,Blood
+LABEVENTS,51275,PTT,PTT,Blood
+LABEVENTS,51237,INR,INR(PT),Blood
+LABEVENTS,51274,PT,PT,Blood
+LABEVENTS,50824,SODIUM,"Sodium, Whole Blood",Blood
+LABEVENTS,50983,SODIUM,Sodium,Blood
+LABEVENTS,51006,BUN,Urea Nitrogen,Blood
+LABEVENTS,51300,WBC,WBC Count,Blood
+LABEVENTS,51301,WBC,White Blood Cells,Blood
+CHARTEVENTS,211,HeartRate,Heart Rate,carevue
+CHARTEVENTS,220045,HeartRate,Heart Rate,metavision
+CHARTEVENTS,51,SysBP,Arterial BP [Systolic],carevue
+CHARTEVENTS,442,SysBP,Manual BP [Systolic],carevue
+CHARTEVENTS,455,SysBP,NBP [Systolic],carevue
+CHARTEVENTS,6701,SysBP,Arterial BP #2 [Systolic],carevue
+CHARTEVENTS,220179,SysBP,Non Invasive Blood Pressure systolic,metavision
+CHARTEVENTS,220050,SysBP,Arterial Blood Pressure systolic,metavision
+CHARTEVENTS,8368,DiasBP,Arterial BP [Diastolic],carevue
+CHARTEVENTS,8440,DiasBP,Manual BP [Diastolic],carevue
+CHARTEVENTS,8441,DiasBP,NBP [Diastolic],carevue
+CHARTEVENTS,8555,DiasBP,Arterial BP #2 [Diastolic],carevue
+CHARTEVENTS,220180,DiasBP,Non Invasive Blood Pressure diastolic,metavision
+CHARTEVENTS,220051,DiasBP,Arterial Blood Pressure diastolic,metavision
+CHARTEVENTS,456,MeanBP,NBP Mean,carevue
+CHARTEVENTS,52,MeanBP,Arterial BP Mean,carevue
+CHARTEVENTS,6702,MeanBP,Arterial BP Mean #2,carevue
+CHARTEVENTS,443,MeanBP,Manual BP Mean(calc),carevue
+CHARTEVENTS,220052,MeanBP,Arterial Blood Pressure mean,metavision
+CHARTEVENTS,220181,MeanBP,Non Invasive Blood Pressure mean,metavision
+CHARTEVENTS,225312,MeanBP,ART BP mean,metavision
+CHARTEVENTS,615,RespRate,Resp Rate (Total),carevue
+CHARTEVENTS,618,RespRate,Respiratory Rate,carevue
+CHARTEVENTS,220210,RespRate,Respiratory Rate,metavision
+CHARTEVENTS,224690,RespRate,Respiratory Rate (Total),metavision
+CHARTEVENTS,646,SpO2,SpO2,carevue
+CHARTEVENTS,220277,SpO2,O2 saturation pulseoxymetry,metavision
+CHARTEVENTS,807,Glucose,Fingerstick Glucose,carevue
+CHARTEVENTS,811,Glucose,Glucose (70-105),carevue
+CHARTEVENTS,1529,Glucose,Glucose,carevue
+CHARTEVENTS,3745,Glucose,BloodGlucose,carevue
+CHARTEVENTS,3744,Glucose,Blood Glucose,carevue
+CHARTEVENTS,225664,Glucose,Glucose finger stick,metavision
+CHARTEVENTS,220621,Glucose,Glucose (serum),metavision
+CHARTEVENTS,226537,Glucose,Glucose (whole blood),metavision
+CHARTEVENTS,676,Temp,Temperature C,carevue
+CHARTEVENTS,678,Temp,Temperature F,carevue
+CHARTEVENTS,223761,Temp,Temperature Fahrenheit,metavision
+CHARTEVENTS,223762,Temp,Temperature Celsius,metavision

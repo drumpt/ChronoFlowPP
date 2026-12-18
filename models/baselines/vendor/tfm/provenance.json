@@ -1,0 +1,14 @@
+{
+  "url": "https://github.com/nZhangx/TrajectoryFlowMatching",
+  "commit": "b562e386074cfec62ee7ddd23e826c3f33dd8ba2",
+  "extraction": "Two neural network classes copied unchanged from src/model/mlp_noise.py; local positional encoding import",
+  "adapter_changes": [
+    "Masked endpoint loss for partially observed multivariate vectors",
+    "Past-only carry forward and zero initial missing coordinates",
+    "Fitted diagonal Gaussian initial observation prior",
+    "Euler-Maruyama at provided pattern times; broadcast scalar diffusion over value coordinates",
+    "Combined optimizer on disjoint flow/noise parameter groups",
+    "Fix batch broadcasting of remaining-time denominator in adapter",
+    "Subdivide Euler-Maruyama intervals to at most time_clip/2 in normalized physical time"
+  ]
+}

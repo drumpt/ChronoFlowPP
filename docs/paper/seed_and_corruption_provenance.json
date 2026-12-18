@@ -1,0 +1,184 @@
+{
+  "audit_date": "2026-09-26",
+  "repository_base_commit": "c311421c78c03be59a8ff000df9cbb7ae5203710",
+  "source_sha256": {
+    "validation.py": "db1114a13f1b485211d589acdf7f894cb9d21fe3345d4b9be4d24ee5855c2e83",
+    "collect.py": "c3ae3dd9c0cae256c8ef12f9973d483ba271fa32dfd15639c8c87b201c7fea59",
+    "plot_metric_validation_final.py": "63ad2135638826042493ffcf5ca28dda1de537ea5f2d07c305e75117f8b0fa73",
+    "summary.csv": "54f801f65aed660879158fffd3dd926d7867b0bbd9c212384bdbee324b077a88",
+    "manifest.json": "6bcc97d0a0a2d92cc4e370b6848a548da7ae45339c820943241ac3dc541f5ec2",
+    "paper_fullwidth_legend/render.py": "7e27b23c47d49e1249d3ada3747fd14af481a7c16174a61ed6e281f2d7ed4a71"
+  },
+  "dataset_inputs": {
+    "eicu": {
+      "cache_sha256": "74ab7fcece23d981ac9e37268cf009f2ec94d8347e42d03ebcd203122eb2a472",
+      "calibration_sha256": "c26405e907bf2a6c1fc1acbbd2c755bf8d79a1db25a80d253962b6c24fd4bc21",
+      "samples": 4739,
+      "features": 11,
+      "window": 1440
+    },
+    "activity": {
+      "cache_sha256": "0a86894c18ec5aa3e070d459eaa73bb9a4c555e96e5380016c7852726007716e",
+      "calibration_sha256": "5fac9c5b42008f7cf85d40d48d1425578dc32c0fa0fe7985e2ffc912a5294623",
+      "samples": 478,
+      "features": 12,
+      "window": 228
+    },
+    "p12": {
+      "cache_sha256": "997f68e60d3b6610f56538776dc1bec4bbdc21e67ef5952a0d74909de2984012",
+      "calibration_sha256": "bcb4a2b0cdffc8829d5530d30cff7be29cb297599296b27cfc87dbbca1668244",
+      "samples": 2397,
+      "features": 35,
+      "window": 2880
+    },
+    "mimic3": {
+      "cache_sha256": "46695f12a7e6bf4a497d223e4d55539ab337f959a318c7f145085546e590b248",
+      "calibration_sha256": "cebf4bcac2976d2e5dfdeea0bf59bd0c81acea7f953d73b20b9f2444934ff336",
+      "samples": 3844,
+      "features": 28,
+      "window": 2880
+    },
+    "mimic4": {
+      "cache_sha256": "cee46ba12d3757e24545736e4d2bcd4ec4b41153bd8ae3b948660f9c67b41863",
+      "calibration_sha256": "f50776f0125e6b5e2e81f5ca289b20b67beb1872d432141777c413a5aec09021",
+      "samples": 4955,
+      "features": 28,
+      "window": 2880
+    }
+  },
+  "final_corruptions": [
+    "count_dropout",
+    "coob_shift",
+    "time_jitter",
+    "value_noise",
+    "cross_feature_shuffle"
+  ],
+  "final_direct_metrics": [
+    "Pattern-MMD",
+    "CoOb",
+    "Transition-MMD",
+    "Feature-Value-W1",
+    "Set-Correlational"
+  ],
+  "training_seeds": [
+    12345,
+    12346,
+    12347
+  ],
+  "classifier_seed": 12345,
+  "corruption_seeds": [
+    12345,
+    12346,
+    12347
+  ],
+  "levels": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "summary_rows": 625,
+  "incomplete_or_undefined_rows": [
+    {
+      "dataset": "p12",
+      "metric": "Transition-MMD",
+      "kind": "count_dropout",
+      "level": "1.0",
+      "n": "2",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "count_dropout",
+      "level": "0.25",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "count_dropout",
+      "level": "0.5",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "count_dropout",
+      "level": "0.75",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "count_dropout",
+      "level": "1.0",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "time_jitter",
+      "level": "0.25",
+      "n": "2",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "time_jitter",
+      "level": "0.5",
+      "n": "2",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "time_jitter",
+      "level": "1.0",
+      "n": "2",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "coob_shift",
+      "level": "0.25",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "coob_shift",
+      "level": "0.5",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "coob_shift",
+      "level": "0.75",
+      "n": "0",
+      "complete": "False"
+    },
+    {
+      "dataset": "p12",
+      "metric": "Set-Correlational",
+      "kind": "coob_shift",
+      "level": "1.0",
+      "n": "0",
+      "complete": "False"
+    }
+  ],
+  "chronoflow_training_provenance": "Independent 3-checkpoint training confirmed by collaborator via user. Not independently re-audited in this documentation task.",
+  "scope": "Documentation of executed protocols, not a change to default runtime configuration.",
+  "all_designated_targets_complete": true,
+  "incomplete_rows_are_undefined_scores_not_missing_run_files": true
+}

@@ -1,0 +1,7 @@
+{
+  "classifier_lr": 0.0003,
+  "checkpoint_selection": "validation",
+  "epochs": 100,
+  "batch_size": 256,
+  "classifier_seed": 12345
+}

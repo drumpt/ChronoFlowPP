@@ -1,0 +1,83 @@
+# Snapshot Flow (eicu): stage 1 = record size M and the unordered bag of snapshot contents (masked discrete flow, slow-start reveal),
+# stage 2 = the snapshots' minutes given the bag, stage 3 = ValueFlow. Train with main.py; at test time each stage is taken at its own
+# validation minimum and stage 3 is the original ChronoFlow ValueFlow of the same training seed (scripts/compose_snapshotflow.py).
+model:
+  target: models.simple_counts.SimpleOccasionFlow
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    max_occasions: 128
+    panel_codebook_size: 256
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    time_n_layer: 4
+    intensity_hidden: 256
+    panel_hidden: 256
+    panel_types: 32
+    intensity_head: size
+    panel_no_counts: true
+    pattern_cross: true
+    panel_feature_flow:
+      kind: bag
+      layers: 2
+      grow: 0.5
+      bag_steps: 16
+    panel_count_feats: false
+    panel_steps: 50
+    value_solver: heun
+    value_steps: 20
+    panel_t: uniform
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 2
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 20
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.CosineAnnealingLRWithWarmup
+    params:
+      T_max: 30000
+      min_lr: 0.0
+      warmup_lr: 0.0008
+      warmup: 100
+  max_steps: 30000
+  param_groups:
+  - prefix: intensity_flow.
+    warmup_lr: 0.01
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 256
+  shuffle: true
+evaluation:
+  fake_file: 1min

@@ -1,0 +1,50 @@
+model:
+  type: baseline
+  target: models.baselines.timevae.TimeVAE
+  params:
+    seq_length: 24
+    feature_size: 11
+    num_classes: 2
+    latent_dim: 64
+    hidden_dim: 64
+    n_blocks: 3
+    lr: 0.001
+    kl_weight: 1.0
+solver:
+  max_epochs: 50
+  checkpoint:
+    interval_epochs: 10
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: train
+  val_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/hour
+      window: 24
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 256
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+evaluation:
+  fake_file: 1min

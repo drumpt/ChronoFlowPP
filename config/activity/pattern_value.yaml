@@ -1,0 +1,76 @@
+# Model integration only; dataloader copied verbatim from config/activity/final.yaml.
+# Requires the original main data paths/schema; no transferred-data fallback.
+# Starting model/training settings, not retuned results.
+model:
+  target: models.occasion_joint.OccasionJointFlow
+  params:
+    seq_length: 228
+    feature_size: 12
+    max_events: 600
+    max_occasions: 228
+    d_model: 128
+    n_heads: 4
+    sampling_timesteps: 100
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_n_layer_enc: 3
+    value_n_layer_dec: 1
+    intensity_hidden: 256
+    factorization: pattern_value
+    n_layer: 6
+  type: irregular
+solver:
+  base_lr: 4.0e-05
+  max_epochs: 10000
+  gradient_accumulate_every: 1
+  use_amp: true
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_epochs: 100
+    max_keep: 5
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+dataloader:
+  train_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+      quantize: none
+  test_dataset:
+    target: data.activity.ActivityDataset
+    params:
+      data_root: ./data/datasets/activity
+      window: 228
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+      quantize: none
+  batch_size: 1024
+  sample_size: 1024
+  shuffle: true
+sampling:
+  mode: full_joint
+  sampling_steps: 100
+  sample_batch_size: 32
+evaluation:
+  fake_file: default

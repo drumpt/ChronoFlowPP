@@ -1,0 +1,87 @@
+# Snapshot Flow (activity): stage 1 = record size M and the unordered bag of snapshot contents (masked discrete flow, slow-start reveal),
+# stage 2 = the snapshots' minutes given the bag, stage 3 = ValueFlow. Train with main.py; at test time each stage is taken at its own
+# validation minimum and stage 3 is the original ChronoFlow ValueFlow of the same training seed (scripts/compose_snapshotflow.py).
+dataloader:
+  batch_size: 512
+  sample_size: 1024
+  shuffle: true
+  test_dataset:
+    params:
+      data_root: ./data/datasets/activity
+      neg_one_to_one: true
+      period: test
+      quantize: none
+      save2npy: true
+      split: test
+      window: 228
+    target: data.activity.ActivityDataset
+  train_dataset:
+    params:
+      data_root: ./data/datasets/activity
+      neg_one_to_one: true
+      period: train
+      quantize: none
+      return_labels: true
+      save2npy: true
+      split: train
+      window: 228
+    target: data.activity.ActivityDataset
+evaluation:
+  fake_file: 1min
+model:
+  params:
+    d_model: 128
+    feature_size: 12
+    intensity_hidden: 256
+    max_events: 600
+    max_occasions: 228
+    n_heads: 4
+    panel_codebook_size: 256
+    panel_hidden: 256
+    sampling_timesteps: 100
+    seq_length: 228
+    time_n_layer: 4
+    value_backbone: register_transformer
+    value_n_layer_dec: 1
+    value_n_layer_enc: 3
+    value_n_registers: 8
+    intensity_head: size
+    panel_no_counts: true
+    panel_types: 32
+    pattern_cross: true
+    panel_feature_flow:
+      kind: bag
+      layers: 2
+      grow: 0.5
+      bag_steps: 16
+    panel_count_feats: false
+    panel_steps: 50
+    value_solver: heun
+    value_steps: 20
+    panel_t: uniform
+  target: models.simple_counts.SimpleOccasionFlow
+solver:
+  base_lr: 4.0e-05
+  gradient_accumulate_every: 2
+  use_amp: false
+  amp_dtype: fp16
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_steps: 2000
+    max_keep: 20
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.CosineAnnealingLRWithWarmup
+    params:
+      T_max: 30000
+      min_lr: 0.0
+      warmup_lr: 0.0008
+      warmup: 100
+  max_steps: 30000
+  param_groups:
+  - prefix: intensity_flow.
+    warmup_lr: 0.01
+  - prefix: value_flow.
+    warmup_lr: 0.0001

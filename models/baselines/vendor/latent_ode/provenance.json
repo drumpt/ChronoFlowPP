@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/YuliaRubanova/latent_ode",
+  "commit": "c0682d4f52b806fb88d965755892eadd9783f936",
+  "local_changes": [
+    "base_models.py",
+    "create_latent_ode_model.py",
+    "diffeq_solver.py",
+    "encoder_decoder.py",
+    "latent_ode.py",
+    "likelihood_eval.py",
+    "ode_func.py",
+    "ode_rnn.py",
+    "parse_datasets.py",
+    "plotting.py",
+    "rnn_baselines.py"
+  ],
+  "status": "core imported; adapters/tests determine task support"
+}

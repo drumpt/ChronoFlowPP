@@ -1,0 +1,82 @@
+model:
+  target: models.hierarchical_rectified_flow_final_conditional.HierarchicalRectifiedFlowFinalConditional
+  params:
+    seq_length: 1440
+    feature_size: 11
+    max_events: 672
+    pattern_n_layer_enc: 3
+    value_n_layer_enc: 3
+    n_layer_dec: 2
+    d_model: 64
+    timesteps: 1000
+    sampling_timesteps: 100
+    loss_type: l2
+    n_heads: 4
+    mlp_hidden_times: 4
+    attn_pd: 0.0
+    resid_pd: 0.0
+    kernel_size: 1
+    padding_size: 0
+    value_backbone: register_transformer
+    value_n_registers: 8
+    value_velocity_dim: 2
+    season_period: 1.0
+    season_trend_bw_relative: true
+    season_h_trend: 0.2
+    season_h_seasonal: 0.5
+    use_time_aug: true
+    time_aug_sigma: 0.005
+    condition_dim: 1
+    num_classes: 2
+solver:
+  base_lr: 4.0e-05
+  use_amp: true
+  amp_dtype: fp16
+  max_epochs: 10000
+  gradient_accumulate_every: 1
+  ema:
+    decay: 0.995
+    update_interval: 10
+  checkpoint:
+    interval_epochs: 100
+    max_keep: 5
+    max_keep_classifier: 2
+  scheduler:
+    target: utils.lr_sch.ReduceLROnPlateauWithWarmup
+    params:
+      factor: 0.5
+      patience: 500
+      min_lr: 1.0e-05
+      threshold: 0.1
+      threshold_mode: rel
+      warmup_lr: 0.0008
+      warmup: 100
+      verbose: false
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/eicu/min
+      window: 1440
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 1024
+  sample_size: 1024
+  shuffle: true
+  use_class_balanced_sampler: false
+evaluation:
+  fake_file: 1min
+sampling:
+  n_samples_total: 2048

@@ -1,0 +1,73 @@
+model:
+  type: baseline
+  target: aug_methods.tardiff.TarDiff
+  params:
+    seq_length: 48
+    feature_size: 28
+    num_classes: 2
+    diffusion_steps: 1000
+    base_channels: 64
+    channel_mults: [1, 2, 4, 4]
+    n_res_blocks: 3
+    label_embed_dim: 16
+    time_embed_dim: 64
+    timesnet_blocks: 6
+    timesnet_d_model: 64
+    timesnet_d_ff: 64
+    timesnet_top_k: 5
+    phi_checkpoint_path: output/tardiff_phi_mimic3/checkpoint_best.pt
+    G_cache_path: output/tardiff_phi_mimic3/G_cache.pt
+    lr: 1.0e-4
+    guidance_scale: 10.0
+    guidance_clip_norm: 1.0
+    x0_clip_value: 16.0
+    use_attention: true
+    attention_heads: 4
+    attention_levels: [3]
+solver:
+  max_steps: 6000
+  checkpoint:
+    interval_steps: 1000
+dataloader:
+  train_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic3/hour
+      file_prefix: mimic3
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: train
+      split: train
+      return_labels: true
+  val_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic3/hour
+      file_prefix: mimic3
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: val
+      split: val
+  test_dataset:
+    target: data.eicu_dataset.EICUDataset
+    params:
+      data_root: ./data/datasets/mimic3/hour
+      file_prefix: mimic3
+      window: 48
+      save2npy: true
+      neg_one_to_one: true
+      period: test
+      split: test
+  batch_size: 128
+  sample_size: 512
+  shuffle: true
+  use_class_balanced_sampler: true
+evaluation:
+  fake_file: 1min
+sampling:
+  n_samples_total: 3000
+  n_samples_per_class: {0: 1500, 1: 1500}
+  sample_batch_size: 64
+  ddim_steps: 50
