@@ -66,6 +66,11 @@ Additional metrics, computed from the saved `events.npz`:
 | `scripts/metrics/coob_mmd.py` | CoOb-MMD² (per-record co-observation vectors) |
 | `scripts/metrics/tstr.py` | TSTR next-snapshot value prediction |
 
+## Documentation
+
+- `docs/RESEARCH_LOG.md`: how the design was reached and what each experiment showed.
+- `docs/USAGE.md`: training, checkpoint selection, evaluation.
+
 ## Code
 
 - `models/panel_first_flow.py`: stages 1 and 2 (the bag of snapshot contents, then the minutes).
