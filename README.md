@@ -1,4 +1,4 @@
-# ChronoFlow++: Snapshot Flow for Irregular Time Series Generation
+# ChronoFlow++: Enhanced Flow Matching for Clinical Time Series Generation and Prediction
 
 Research code for the follow-up to ChronoFlow (ICLR). Work in progress.
 
